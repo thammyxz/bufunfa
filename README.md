@@ -4,6 +4,25 @@ App pessoal de finanças para iPhone (PWA: instala pelo Safari, sem App Store). 
 
 Feito para **uma pessoa só**: cada instalação tem o próprio banco de dados e só o dono entra.
 
+## Como ele é
+
+Prints do modo de demonstração (dados inventados).
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/prints/01-resumo.png" alt="Resumo: saldo livre, cofrinhos e o mês" width="240"><br><sub><b>Resumo</b>: livre para gastar, cofrinhos e o mês</sub></td>
+    <td align="center" width="33%"><img src="docs/prints/02-lancamentos.png" alt="Lançamentos do mês com categorias" width="240"><br><sub><b>Lançamentos</b>: entram sozinhos, já com categoria</sub></td>
+    <td align="center" width="33%"><img src="docs/prints/03-faturas.png" alt="Faturas dos cartões e parcelas em andamento" width="240"><br><sub><b>Faturas</b>: limite livre e parcelas em andamento</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/prints/04-viagem.png" alt="Viagem planejada com monitor de passagem e de hospedagem" width="240"><br><sub><b>Gastos futuros</b>: viagem com monitor de passagem e hospedagem</sub></td>
+    <td align="center"><img src="docs/prints/05-produto.png" alt="Monitor de preço de um produto" width="240"><br><sub><b>Monitor de preço</b>: menor preço do dia e gráfico</sub></td>
+    <td align="center"><img src="docs/prints/06-como-pagar.png" alt="Posso comprar? com o preço do dia" width="240"><br><sub><b>Posso comprar?</b>: a IA diz como pagar</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/prints/07-computador.png" alt="Resumo no computador, modo noturno" width="820"><br><sub>No computador, com o modo noturno</sub></p>
+
 ## O que ele faz
 
 - **Resumo:** saldo dos bancos, separado em livre e guardado nos cofrinhos, mais previsão dos próximos 30 dias. Avisa se a conta vai ficar negativa e quanto tirar do cofrinho.
@@ -24,7 +43,12 @@ Feito para **uma pessoa só**: cada instalação tem o próprio banco de dados e
   - responde perguntas ("quanto gastei com Uber?");
   - faz a retrospectiva do mês;
   - tem o "Posso comprar?".
-- **Gastos futuros e monitor de passagens:** planeje uma viagem com passagem, hospedagem e alimentação (a IA estima os valores). O app procura todo dia os dias com a passagem mais barata e avisa quando o preço cai.
+- **Gastos futuros e monitores de preço:** planeje uma viagem ou uma compra (a IA estima os valores) e veja quanto guardar por mês. Todo dia o app procura:
+  - os dias com a **passagem** mais barata (Aviasales e Google Flights);
+  - a **hospedagem** mais barata com nota boa, nas datas da passagem (Google Hotels);
+  - o menor preço de um **produto** novo (Google Shopping e Kabum!), com o botão "Como pagar?".
+
+  Avisa quando o preço cai ou chega no valor que você escolher.
 - **Avisos no iPhone:** fatura vencendo, conta que vai ficar negativa e resumo de domingo.
 - **Siri:** "E aí Siri, quanto está livre?".
 - **Outros:**
