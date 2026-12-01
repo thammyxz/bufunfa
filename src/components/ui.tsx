@@ -9,7 +9,7 @@ import { currentMonth, money, monthLabel, sameMonth, shiftMonth, type Month } fr
 
 export type IconName =
   | 'home' | 'list' | 'plus' | 'inbox' | 'gear' | 'left' | 'right' | 'search' | 'x' | 'copy' | 'check' | 'chev' | 'target' | 'eye' | 'eyeOff'
-  | 'sparkles' | 'card' | 'bag' | 'gauge' | 'repeat' | 'chart' | 'wallet' | 'bell' | 'piggy' | 'more' | 'del' | 'down' | 'sun' | 'moon' | 'auto' | 'calendar' | 'download' | 'mic' | 'users'
+  | 'sparkles' | 'card' | 'bag' | 'gauge' | 'repeat' | 'chart' | 'wallet' | 'bell' | 'piggy' | 'more' | 'del' | 'down' | 'sun' | 'moon' | 'auto' | 'calendar' | 'download' | 'mic' | 'users' | 'plane' | 'bed' | 'star'
 
 const ICONS: Record<IconName, L.LucideIcon> = {
   home: L.House,
@@ -46,6 +46,9 @@ const ICONS: Record<IconName, L.LucideIcon> = {
   download: L.Download,
   mic: L.Mic,
   users: L.Users,
+  plane: L.Plane,
+  bed: L.BedDouble,
+  star: L.Star,
 }
 
 /** Ícones desenhados (Lucide), todos com o mesmo traço. */

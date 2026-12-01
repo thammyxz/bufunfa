@@ -24,6 +24,7 @@ Feito para **uma pessoa só**: cada instalação tem o próprio banco de dados e
   - responde perguntas ("quanto gastei com Uber?");
   - faz a retrospectiva do mês;
   - tem o "Posso comprar?".
+- **Gastos futuros e monitor de passagens:** planeje uma viagem com passagem, hospedagem e alimentação (a IA estima os valores). O app procura todo dia os dias com a passagem mais barata e avisa quando o preço cai.
 - **Avisos no iPhone:** fatura vencendo, conta que vai ficar negativa e resumo de domingo.
 - **Siri:** "E aí Siri, quanto está livre?".
 - **Outros:**
@@ -43,6 +44,7 @@ Feito para **uma pessoa só**: cada instalação tem o próprio banco de dados e
 | *Opcional:* conta na [Pluggy](https://pluggy.ai) e no Meu Pluggy | Open Finance (bancos entram sozinhos) | veja os planos |
 | *Opcional:* chave da API do Claude no [Anthropic Console](https://console.anthropic.com) | IA | paga pelo uso (centavos por mês) |
 | *Opcional:* iOS 27 | atalho que lê as notificações do banco | |
+| *Opcional:* contas na [Travelpayouts](https://www.travelpayouts.com) e na [SerpApi](https://serpapi.com) | monitor de passagens (calendário de preços e Google Flights) | grátis (a SerpApi dá 250 buscas por mês) |
 
 ## Passo a passo
 
@@ -77,6 +79,8 @@ $env:APP_NOME = 'Ana'                   # seu nome na saudação
 $env:PLUGGY_CLIENT_ID = '...'
 $env:PLUGGY_CLIENT_SECRET = '...'
 $env:ANTHROPIC_API_KEY = 'sk-ant-...'
+$env:TRAVELPAYOUTS_TOKEN = '...'   # monitor de passagens
+$env:SERPAPI_KEY = '...'           # monitor de passagens
 
 powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1 -Salvar
 ```
@@ -86,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1 -Salvar
 ```bash
 export SUPABASE_ACCESS_TOKEN=sbp_... VERCEL_TOKEN=... \
   APP_EMAIL=voce@exemplo.com APP_PASSWORD='uma senha forte' APP_NOME=Ana
-# opcionais: PLUGGY_CLIENT_ID, PLUGGY_CLIENT_SECRET, ANTHROPIC_API_KEY
+# opcionais: PLUGGY_CLIENT_ID, PLUGGY_CLIENT_SECRET, ANTHROPIC_API_KEY, TRAVELPAYOUTS_TOKEN, SERPAPI_KEY
 node scripts/setup-supabase.mjs && npm run build && node scripts/deploy-vercel.mjs
 ```
 

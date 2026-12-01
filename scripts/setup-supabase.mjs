@@ -2,7 +2,7 @@
 // publica a função do atalho, cria seu login e fecha o cadastro para mais ninguém.
 //
 // Lê do ambiente: SUPABASE_ACCESS_TOKEN, APP_EMAIL, APP_PASSWORD (primeira vez)
-// Opcionais: APP_NOME, PLUGGY_CLIENT_ID, PLUGGY_CLIENT_SECRET, ANTHROPIC_API_KEY, APP_SITE_URL
+// Opcionais: APP_NOME, PLUGGY_CLIENT_ID, PLUGGY_CLIENT_SECRET, ANTHROPIC_API_KEY, APP_SITE_URL, TRAVELPAYOUTS_TOKEN, SERPAPI_KEY
 // Grava: .env.local (endereço e chave pública) e supabase/.project-ref
 
 import { spawnSync } from 'node:child_process'
@@ -160,6 +160,16 @@ async function main() {
   const urlFile = join(ROOT, '.vercel-url')
   const appUrl = process.env.APP_SITE_URL?.trim() || (existsSync(urlFile) ? readFileSync(urlFile, 'utf8').trim() : '')
   if (appUrl) await api('POST', `/projects/${ref}/secrets`, [{ name: 'APP_URL', value: appUrl }])
+
+  // Monitor de passagens (opcional): Travelpayouts (calendário de preços) e SerpApi (Google Flights)
+  const flightSecrets = [
+    ['TRAVELPAYOUTS_TOKEN', process.env.TRAVELPAYOUTS_TOKEN?.trim()],
+    ['SERPAPI_KEY', process.env.SERPAPI_KEY?.trim()],
+  ].filter(([, v]) => v)
+  if (flightSecrets.length) {
+    await api('POST', `/projects/${ref}/secrets`, flightSecrets.map(([name, value]) => ({ name, value })))
+    console.log(`Chaves do monitor de passagens guardadas: ${flightSecrets.map(([n]) => n).join(', ')}.`)
+  }
 
   const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim()
   if (anthropicKey) {

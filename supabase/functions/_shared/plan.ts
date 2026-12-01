@@ -403,10 +403,12 @@ export function buildInstallmentPlans(txs: Transaction[], today: Date): Installm
     const upToNow = list.filter((t) => new Date(t.occurred_at).getTime() < endOfMonth)
     if (!upToNow.length) continue
     const latest = upToNow.sort((a, b) => b.installment_number! - a.installment_number!)[0]
-    const current = latest.installment_number!
+    const d = new Date(latest.occurred_at)
+    // Uma parcela por mês: se alguma não chegou do banco, o calendário diz em qual estamos
+    const elapsed = Math.max(0, (today.getFullYear() - d.getFullYear()) * 12 + (today.getMonth() - d.getMonth()))
+    const current = Math.min(total, latest.installment_number! + elapsed)
     const remaining = total - current
     if (remaining <= 0) continue
-    const d = new Date(latest.occurred_at)
     out.push({
       key,
       name: latest.description,
@@ -417,7 +419,7 @@ export function buildInstallmentPlans(txs: Transaction[], today: Date): Installm
       total,
       remaining,
       remainingAmount: Math.round(latest.amount * remaining * 100) / 100,
-      endMonth: monthKey(new Date(d.getFullYear(), d.getMonth() + remaining, 1)),
+      endMonth: monthKey(new Date(today.getFullYear(), today.getMonth() + remaining, 1)),
     })
   }
   return out.sort((a, b) => a.endMonth.localeCompare(b.endMonth) || b.amount - a.amount)

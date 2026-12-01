@@ -173,14 +173,18 @@ export function mapPluggyTx(tx: PluggyTx, account: PluggyAccount): MapResult {
         },
       }
     }
+    // Parcela futura (pendente) que o banco manda com a data da compra: vai para o mês em que é cobrada
+    const n = total ? (cc?.installmentNumber ?? null) : null
+    const purchaseDay = cc?.purchaseDate ? toDay(cc.purchaseDate) : null
+    const chargeDay = n && n > 1 && tx.status === 'PENDING' && purchaseDay === day ? shiftDay(day, n - 1) : day
     return {
       tx: {
         kind: 'expense',
         amount: Math.abs(tx.amount),
         merchantRaw: stripInstallment(desc) || desc,
         method: 'credito',
-        day,
-        installmentNumber: total ? (cc?.installmentNumber ?? null) : null,
+        day: chargeDay,
+        installmentNumber: n,
         installmentTotal: total,
         cardLast4: digits(cc?.cardNumber).slice(-4) || digits(account.number).slice(-4) || null,
         hintCategory: null,

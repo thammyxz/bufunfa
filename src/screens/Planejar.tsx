@@ -21,6 +21,7 @@ import {
 } from '../lib/plan'
 import { merchantKey } from '../../supabase/functions/_shared/categorize'
 import { PossoComprar } from '../components/PossoComprar'
+import { FuturosSection } from '../components/Futuros'
 import { FaturaLinhas } from '../components/Contas'
 import { ProgressRing } from '../components/Charts'
 import { vivid } from '../lib/colors'
@@ -209,7 +210,7 @@ function LimitEditor({ onClose }: { onClose: () => void }) {
 // ------------------------------------------------------------------ Faturas
 
 function Faturas({ txs }: { txs: Transaction[] }) {
-  const { accounts } = useData()
+  const { accounts, catById } = useData()
   const [config, setConfig] = useState<InvoiceGroup | null>(null)
   const [openId, setOpenId] = useState<string | null>(null)
   const groups = useMemo(() => buildInvoices(accounts.filter((a) => !a.archived), txs, new Date(), 6), [accounts, txs])
@@ -298,6 +299,8 @@ function Faturas({ txs }: { txs: Transaction[] }) {
           <div className="list">
             {plans.map((p) => (
               <div key={p.key} className="plan-row">
+                <CatIcon cat={p.categoryId ? catById.get(p.categoryId) : null} size={36} />
+                <div className="plan-body-row">
                 <div className="top">
                   <span className="name">{p.name}</span>
                   <span className="num">{money(p.amount)}</span>
@@ -307,6 +310,7 @@ function Faturas({ txs }: { txs: Transaction[] }) {
                 </div>
                 <div className="small muted">
                   {p.current} de {p.total} · falta <span className="num">{money(p.remainingAmount)}</span> · última em {monthShort(p.endMonth)}
+                </div>
                 </div>
               </div>
             ))}
@@ -702,6 +706,8 @@ function Metas() {
         </div>
       </button>
       {asking && <PossoComprar onClose={() => setAsking(false)} />}
+
+      <FuturosSection reserves={reserves} />
 
       {reserves.length > 0 && (
         <div className="section" style={{ marginTop: 8 }}>

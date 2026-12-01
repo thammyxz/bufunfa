@@ -139,6 +139,10 @@ function Shell({ email }: { email: string }) {
             setPlanSection('fixos')
             setTab('planejar')
           }}
+          openMetas={() => {
+            setPlanSection('metas')
+            setTab('planejar')
+          }}
           openNew={() => setEditor({ mode: 'new' })}
         />
       )}

@@ -195,4 +195,18 @@ describe('assinaturas e parcelas', () => {
     expect(p).toHaveLength(1)
     expect(p[0]).toMatchObject({ current: 5, total: 10, remaining: 5, remainingAmount: 1500, endMonth: '2027-04' })
   })
+
+  it('parcelas: uma parcela que não chegou não trava a contagem', () => {
+    const p = buildInstallmentPlans(
+      [
+        // 2/3 em outubro e a 3/3 não veio: em novembro já é a última, sai da lista
+        tx({ amount: 120, occurred_at: d(2026, 10, 16), description: 'Loja', merchant_key: 'LOJA', installment_number: 2, installment_total: 3 }),
+        // 2/5 em outubro: em novembro é a 3/5, faltam 2
+        tx({ amount: 80, occurred_at: d(2026, 10, 10), description: 'Tenis', merchant_key: 'TENIS', installment_number: 2, installment_total: 5 }),
+      ],
+      hoje,
+    )
+    expect(p).toHaveLength(1)
+    expect(p[0]).toMatchObject({ name: 'Tenis', current: 3, remaining: 2, remainingAmount: 160, endMonth: '2027-01' })
+  })
 })

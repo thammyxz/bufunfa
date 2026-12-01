@@ -3,7 +3,8 @@
 //  { action: 'plan-purchase', item, price, installmentTotal?, maxInstallments?, available? } → "Posso comprar?"
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { aiKey, categorizePending, claudeJSON, MODEL_SMART, PLAN_SCHEMA, PLAN_SYSTEM } from '../_shared/ai.ts'
+import { aiKey, categorizePending, claudeJSON, ESTIMATE_SCHEMA, ESTIMATE_SYSTEM, MODEL_SMART, PLAN_SCHEMA, PLAN_SYSTEM } from '../_shared/ai.ts'
+import { summarize } from '../_shared/futuros.ts'
 import { getOrCreateRetro, prevMonthKey } from '../_shared/retro.ts'
 import { ask, type AskMessage } from '../_shared/ask.ts'
 
@@ -33,13 +34,15 @@ async function financialContext(userId: string, availableOverride: number | null
   const now = new Date()
   const from = new Date(now.getFullYear(), now.getMonth() - 3, 1)
   const to = new Date(now.getFullYear(), now.getMonth() + 13, 1)
-  const [{ data: txs }, { data: accounts }, { data: settings }, { data: recurring }, { data: goals }, { data: entries }] = await Promise.all([
+  const [{ data: txs }, { data: accounts }, { data: settings }, { data: recurring }, { data: goals }, { data: entries }, { data: planned }, { data: reserves }] = await Promise.all([
     db.from('transactions').select('kind, amount, occurred_at, installment_total, account_id').eq('user_id', userId).eq('ignored', false).gte('occurred_at', from.toISOString()).lt('occurred_at', to.toISOString()),
     db.from('accounts').select('id, name, bank, type, balance, balance_updated_at, archived, credit_limit, available_limit, closing_day, due_day').eq('user_id', userId),
     db.from('user_settings').select('monthly_limit, reserve_min').eq('user_id', userId).maybeSingle(),
     db.from('recurring').select('name, amount, status').eq('user_id', userId).eq('status', 'confirmado'),
     db.from('goals').select('id, name, target, deadline').eq('user_id', userId).eq('archived', false),
     db.from('goal_entries').select('goal_id, amount').eq('user_id', userId),
+    db.from('planned_expenses').select('name, month, items, reserve_id').eq('user_id', userId).eq('done', false).order('month'),
+    db.from('reserves').select('id, name, amount').eq('user_id', userId),
   ])
 
   const current = monthKey(now)
@@ -104,6 +107,11 @@ async function financialContext(userId: string, availableOverride: number | null
     gastos_fixos_confirmados: (recurring ?? []).map((r) => ({ nome: r.name, valor: Number(r.amount ?? 0) })),
     parcelas_futuras_por_mes: committed,
     cartoes_de_credito: [...cards.values()],
+    gastos_futuros_planejados: (planned ?? []).map((p) => {
+      const res = (reserves ?? []).find((r) => r.id === p.reserve_id)
+      const s = summarize(p, res ? Number(res.amount) : null, now)
+      return { nome: p.name, mes: String(p.month).slice(0, 7), total: s.total, ja_pago: s.pago, ainda_vai_sair: s.falta, cofrinho_ligado: res ? { nome: res.name, cobre: s.cofrinho } : null, guardar_por_mes_ate_la: s.porMes }
+    }),
     metas: (goals ?? []).map((g) => ({ nome: g.name, alvo: Number(g.target), guardado: r2(saved.get(g.id) ?? 0), prazo: g.deadline })),
   }
 }
@@ -190,6 +198,23 @@ Deno.serve(async (req) => {
         maxTokens: 6000,
       })
       return reply(200, { ok: true, plan, context: { disponivel: context.dinheiro_disponivel_agora, origem: context.origem_do_saldo, meses: context.media_3_meses.meses_com_dados } })
+    }
+
+    // Estimar um gasto futuro (ex.: viagem): valores médios de cada item
+    if (body.action === 'estimate-plan') {
+      const name = String(body.name ?? '').slice(0, 200).trim()
+      const details = String(body.details ?? '').slice(0, 1000).trim()
+      const month = String(body.month ?? '').slice(0, 7)
+      const items = (Array.isArray(body.items) ? body.items : []).map((i) => String(i).slice(0, 80)).filter(Boolean).slice(0, 12)
+      if (!name && !details) return reply(400, { ok: false, message: 'Diga o que é (ex.: viagem para Salvador, 5 dias).' })
+      const est = await claudeJSON<Record<string, unknown>>({
+        model: MODEL_SMART,
+        system: ESTIMATE_SYSTEM,
+        user: JSON.stringify({ gasto: name, detalhes: details || null, mes: month || null, itens_que_a_pessoa_listou: items }),
+        schema: ESTIMATE_SCHEMA,
+        maxTokens: 3000,
+      })
+      return reply(200, { ok: true, estimate: est })
     }
 
     return reply(400, { ok: false, message: 'Ação desconhecida' })

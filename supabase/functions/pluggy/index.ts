@@ -7,7 +7,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { categorize, merchantKey } from '../_shared/categorize.ts'
-import { cardInfo, daysBetween, detectBank, mapPluggyTx, spreadInstallments, reserveList, reservedTotal, type MappedTx, type PluggyAccount, type PluggyBill, type PluggyTx } from '../_shared/openfinance.ts'
+import { cardInfo, daysBetween, detectBank, mapPluggyTx, spreadInstallments, toDay, reserveList, reservedTotal, type MappedTx, type PluggyAccount, type PluggyBill, type PluggyTx } from '../_shared/openfinance.ts'
 import { aiKey, categorizePending, namePending } from '../_shared/ai.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
@@ -248,12 +248,19 @@ async function syncItem(userId: string, itemId: string, opts: { initial?: boolea
 
     // Todas as páginas primeiro: as parcelas de uma compra podem vir em páginas diferentes.
     const all: PluggyTx[] = []
-    let next: string | null = `?accountId=${acc.id}&dateFrom=${dateFrom}`
+    // No cartão, as parcelas futuras vêm com a data da compra (que pode ser antiga): busca 12 meses
+    // antes e fica com o que é da janela mais essas parcelas pendentes.
+    const isCard = acc.type === 'CREDIT' || acc.subtype === 'CREDIT_CARD'
+    const fetchFrom = isCard ? isoDay(new Date(from.getFullYear(), from.getMonth() - 12, 1)) : dateFrom
+    let next: string | null = `?accountId=${acc.id}&dateFrom=${fetchFrom}`
     while (next) {
       const page: { results: PluggyTx[]; next: string | null } = await pluggy(`/v2/transactions${next}`)
       next = page.next
-      all.push(...page.results)
+      for (const t of page.results) {
+        if (toDay(t.date) >= dateFrom || (t.status === 'PENDING' && (t.creditCardMetadata?.installmentNumber ?? 0) > 1)) all.push(t)
+      }
     }
+    const idsNow = new Set(all.map((t) => t.id))
     const mappedAll = all.map((ptx) => ({ ptx, mapped: mapPluggyTx(ptx, acc) }))
     // Parcelas que o banco mandou todas na data da compra: cada uma vai para o seu mês.
     spreadInstallments(mappedAll.flatMap(({ mapped }) => ('tx' in mapped ? [mapped.tx] : [])))
@@ -293,6 +300,29 @@ async function syncItem(userId: string, itemId: string, opts: { initial?: boolea
           byExternal.set(ptx.id, { ...twin, external_id: ptx.id })
           linked++
           continue
+        }
+
+        // 2b) A mesma parcela que já veio do banco com outro código (pendente → lançada): liga, não duplica
+        if (tx.installmentTotal && tx.installmentNumber) {
+          const same = existing.find(
+            (r) =>
+              !claimed.has(r.id) &&
+              r.source === 'openfinance' &&
+              r.external_id !== null &&
+              !idsNow.has(r.external_id) &&
+              r.installment_total === tx.installmentTotal &&
+              r.installment_number === tx.installmentNumber &&
+              (!txAccount || !r.account_id || r.account_id === txAccount) &&
+              Math.abs(r.amount - tx.amount) <= 0.05 &&
+              daysBetween(r.occurred_at, tx.day) <= 20,
+          )
+          if (same) {
+            claimed.add(same.id)
+            await db.from('transactions').update({ external_id: ptx.id, amount: tx.amount, occurred_at: occurredAt, status }).eq('id', same.id)
+            byExternal.set(ptx.id, { ...same, external_id: ptx.id })
+            linked++
+            continue
+          }
         }
 
         // 3) A notificação lançou a compra cheia, mas era parcelada: troca pelo valor da parcela.

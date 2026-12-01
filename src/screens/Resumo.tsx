@@ -15,6 +15,7 @@ import { currentMonth, money, monthLabel, sameMonth, shiftMonth, type Month } fr
 import { supabase } from '../lib/supabase'
 import type { Transaction } from '../lib/types'
 import { merchantKey } from '../../supabase/functions/_shared/categorize'
+import { futurosLine, normalizeItems, type FuturosLine, type Planned } from '../../supabase/functions/_shared/futuros'
 
 export interface ReviewCounts {
   uncategorized: number
@@ -49,6 +50,16 @@ function cumulative(txs: Transaction[], month: Month): number[] {
   return perDay.map((v) => (acc += v))
 }
 
+const MONTH_LONG = new Intl.DateTimeFormat('pt-BR', { month: 'long' })
+/** "março", ou "março de 2028" quando não é este ano nem o próximo começo de ano */
+function futMonth(ym: string): string {
+  const [y, m] = ym.split('-').map(Number)
+  const name = MONTH_LONG.format(new Date(y, m - 1, 15))
+  const now = new Date()
+  const monthsAway = (y - now.getFullYear()) * 12 + (m - 1 - now.getMonth())
+  return monthsAway < 12 ? name : `${name} de ${y}`
+}
+
 export function Resumo({
   month,
   setMonth,
@@ -58,6 +69,7 @@ export function Resumo({
   openBudget,
   openInvoices,
   openFixos,
+  openMetas,
   openNew,
 }: {
   month: Month
@@ -68,6 +80,7 @@ export function Resumo({
   openBudget: () => void
   openInvoices: () => void
   openFixos: () => void
+  openMetas: () => void
   openNew: () => void
 }) {
   const { version, categories, catById, settings, accounts } = useData()
@@ -100,6 +113,18 @@ export function Resumo({
       .from('recurring')
       .select('*')
       .then(({ data }) => setRecRows(((data ?? []) as RecurringRow[]).map((r) => ({ ...r, amount: r.amount === null ? null : Number(r.amount) }))))
+  }, [version])
+
+  // Gastos futuros: o próximo plano e quanto guardar este mês
+  const [fut, setFut] = useState<FuturosLine | null>(null)
+  useEffect(() => {
+    Promise.all([supabase.from('planned_expenses').select('name, month, items, done, reserve_id').eq('done', false), supabase.from('reserves').select('id, amount')])
+      .then(([p, r]) => {
+        const res = new Map(((r.data ?? []) as Array<{ id: string; amount: number }>).map((x) => [x.id, Number(x.amount)]))
+        const plans = ((p.data ?? []) as Planned[]).map((x) => ({ ...x, items: normalizeItems(x.items) }))
+        setFut(futurosLine(plans, (id) => (id ? (res.get(id) ?? null) : null), new Date()))
+      })
+      .catch(() => setFut(null))
   }, [version])
 
   // Quanto os outros te devem (gastos divididos ainda não pagos)
@@ -304,6 +329,24 @@ export function Resumo({
                 {t.balance < 0 ? 'Faltou' : 'Sobrou'} <b className={`num ${t.balance < 0 ? 'outv' : ''}`}>{money(Math.abs(t.balance))}</b>
               </span>
             </div>
+          )}
+          {fut && isCurrent && (
+            <button type="button" className="fut-line" onClick={openMetas}>
+              <Icon name="piggy" size={16} />
+              <span>
+                {fut.chegou ? (
+                  <>
+                    {fut.name} é este mês: faltam <b className="num">{money(fut.falta)}</b>
+                  </>
+                ) : (
+                  <>
+                    {fut.name} em {futMonth(fut.month)}: guarde <b className="num">{money(fut.porMes)}</b> este mês
+                    {fut.outros > 0 ? ` (somando ${fut.outros + 1} planos)` : ''}
+                  </>
+                )}
+              </span>
+              <Icon name="chev" size={16} />
+            </button>
           )}
 
           {(overLimit || owed > 0 || counts.uncategorized > 0 || counts.unrecognized > 0 || counts.toConfirm > 0) && (

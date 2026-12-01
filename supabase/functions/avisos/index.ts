@@ -1,6 +1,8 @@
 // Avisos no iPhone (Web Push).
 //  - agendador (pg_cron, 9h):  header x-cron-key  { action: 'daily', dryRun?: true }
-//  - app (login):              { action: 'test' }
+//  - app (login):              { action: 'test' } | { action: 'flights-places', term } | { action: 'flights-check', watchId } | { action: 'hotels-check', watchId }
+//                              | { action: 'products-search', query } | { action: 'products-check', watchId }
+//  O agendador também confere as passagens acompanhadas (monitor de passagens).
 
 import webpush from 'npm:web-push@3.6.7'
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -10,6 +12,9 @@ import { getOrCreateRetro, monthName, prevMonthKey } from '../_shared/retro.ts'
 import { monthKey } from '../_shared/plan.ts'
 import type { RecurringRow } from '../_shared/plan.ts'
 import type { Account, Transaction } from '../_shared/types.ts'
+import { checkWatch, keysConfigured, places, type Watch } from './passagens.ts'
+import { checkHotel, type HotelWatch } from './hospedagem.ts'
+import { checkProduct, searchProducts, type ProductWatch } from './produtos.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY: string = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}').default ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
@@ -107,9 +112,19 @@ async function alertsFor(userId: string): Promise<Alert[]> {
   })
 }
 
+async function activeWatches(userId: string): Promise<Watch[]> {
+  const today = todayBrt().toISOString().slice(0, 10)
+  const { data } = await db.from('flight_watches').select('*').eq('user_id', userId).eq('active', true).gte('depart_to', today)
+  return (data ?? []) as Watch[]
+}
+
 async function daily(dryRun: boolean) {
-  const { data: subs } = await db.from('push_subscriptions').select('user_id')
-  const users = [...new Set((subs ?? []).map((s) => s.user_id as string))]
+  const [{ data: subs }, { data: watchers }, { data: shoppers }] = await Promise.all([
+    db.from('push_subscriptions').select('user_id'),
+    db.from('flight_watches').select('user_id').eq('active', true),
+    db.from('product_watches').select('user_id').eq('active', true),
+  ])
+  const users = [...new Set([...(subs ?? []), ...(watchers ?? []), ...(shoppers ?? [])].map((s) => s.user_id as string))]
   if (dryRun) {
     const { owner_user_id } = await secrets()
     if (owner_user_id && !users.includes(owner_user_id)) users.push(owner_user_id)
@@ -117,6 +132,37 @@ async function daily(dryRun: boolean) {
   const out: unknown[] = []
   for (const userId of users) {
     const alerts = await alertsFor(userId)
+    // Monitor de passagens: busca os preços de cada viagem acompanhada
+    if (!dryRun) {
+      for (const w of await activeWatches(userId)) {
+        try {
+          const r = await checkWatch(db, w, todayBrt())
+          if (r.alert) alerts.push({ type: 'passagem' as AlertType, key: r.alert.key, title: r.alert.title, body: r.alert.body, url: r.alert.url })
+        } catch (e) {
+          console.error('passagens', e)
+        }
+      }
+      // Hospedagem: depois das passagens (as datas vêm do voo mais barato)
+      const { data: hotels } = await db.from('hotel_watches').select('*').eq('user_id', userId).eq('active', true)
+      for (const h of (hotels ?? []) as HotelWatch[]) {
+        try {
+          const r = await checkHotel(db, h, todayBrt())
+          if (r.alert) alerts.push({ type: 'passagem' as AlertType, key: r.alert.key, title: r.alert.title, body: r.alert.body, url: r.alert.url })
+        } catch (e) {
+          console.error('hospedagem', e)
+        }
+      }
+      // Produtos: menor preço no Google Shopping e na Kabum!
+      const { data: prods } = await db.from('product_watches').select('*').eq('user_id', userId).eq('active', true)
+      for (const p of (prods ?? []) as ProductWatch[]) {
+        try {
+          const r = await checkProduct(db, p, todayBrt())
+          if (r.alert) alerts.push({ type: 'passagem' as AlertType, key: r.alert.key, title: r.alert.title, body: r.alert.body, url: r.alert.url })
+        } catch (e) {
+          console.error('produtos', e)
+        }
+      }
+    }
     // Dia 1: a retrospectiva do mês que acabou
     const today = todayBrt()
     if (today.getDate() === 1) {
@@ -171,6 +217,47 @@ Deno.serve(async (req) => {
     if (!r.devices) return reply(400, { ok: false, message: 'Nenhum aparelho com avisos ligados.' })
     if (!r.ok) return reply(502, { ok: false, message: 'O iPhone não aceitou o aviso. Tente desligar e ligar os avisos de novo.' })
     return reply(200, { ok: true, devices: r.devices, sent: r.ok })
+  }
+  if (body.action === 'flights-places') {
+    return reply(200, { ok: true, places: await places(String(body.term ?? '').slice(0, 60)) })
+  }
+  if (body.action === 'flights-check') {
+    const { data: w } = await db.from('flight_watches').select('*').eq('id', String(body.watchId ?? '')).eq('user_id', user.id).maybeSingle()
+    if (!w) return reply(404, { ok: false, message: 'Viagem não encontrada.' })
+    const keys = keysConfigured()
+    if (!keys.travelpayouts && !keys.serpapi) return reply(400, { ok: false, message: 'O monitor de passagens ainda não foi configurado no servidor (faltam as chaves).' })
+    const r = await checkWatch(db, w as Watch, todayBrt())
+    // O aviso da busca manual também vale (e não repete no dia seguinte)
+    if (r.alert) {
+      const ins = await db.from('alert_log').insert({ user_id: user.id, key: r.alert.key }).select('key')
+      if (!ins.error) await send(user.id, { title: r.alert.title, body: r.alert.body, url: r.alert.url, tag: r.alert.tag })
+    }
+    return reply(200, { ok: true, best: r.best, error: r.error })
+  }
+  if (body.action === 'products-search') {
+    const q = String(body.query ?? '').trim().slice(0, 80)
+    if (q.length < 2) return reply(400, { ok: false, message: 'Escreva o que quer procurar.' })
+    return reply(200, { ok: true, ...(await searchProducts(db, q, todayBrt())) })
+  }
+  if (body.action === 'products-check') {
+    const { data: p } = await db.from('product_watches').select('*').eq('id', String(body.watchId ?? '')).eq('user_id', user.id).maybeSingle()
+    if (!p) return reply(404, { ok: false, message: 'Produto não encontrado.' })
+    const r = await checkProduct(db, p as ProductWatch, todayBrt())
+    if (r.alert) {
+      const ins = await db.from('alert_log').insert({ user_id: user.id, key: r.alert.key }).select('key')
+      if (!ins.error) await send(user.id, { title: r.alert.title, body: r.alert.body, url: r.alert.url, tag: r.alert.tag })
+    }
+    return reply(200, { ok: true, best: r.best, error: r.error })
+  }
+  if (body.action === 'hotels-check') {
+    const { data: h } = await db.from('hotel_watches').select('*').eq('id', String(body.watchId ?? '')).eq('user_id', user.id).maybeSingle()
+    if (!h) return reply(404, { ok: false, message: 'Hospedagem não encontrada.' })
+    const r = await checkHotel(db, h as HotelWatch, todayBrt())
+    if (r.alert) {
+      const ins = await db.from('alert_log').insert({ user_id: user.id, key: r.alert.key }).select('key')
+      if (!ins.error) await send(user.id, { title: r.alert.title, body: r.alert.body, url: r.alert.url, tag: r.alert.tag })
+    }
+    return reply(200, { ok: true, best: r.best, error: r.error })
   }
   if (body.action === 'preview') {
     return reply(200, { ok: true, alerts: await alertsFor(user.id) })

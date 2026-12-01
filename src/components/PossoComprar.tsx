@@ -28,14 +28,14 @@ const VERDICT: Record<Plan['veredito'], { label: string; tone: string }> = {
   nao_recomendo: { label: 'não recomendo', tone: 'bad' },
 }
 
-export function PossoComprar({ onClose }: { onClose: () => void }) {
+export function PossoComprar({ onClose, initial }: { onClose: () => void; initial?: { item: string; price: number } }) {
   const { accounts, settings, bump } = useData()
   const toast = useToast()
   const bankBalance = accounts.filter((a) => a.type === 'conta' && !a.archived && typeof a.balance === 'number')
   const known = bankBalance.length ? bankBalance.reduce((s, a) => s + Number(a.balance), 0) : null
 
-  const [item, setItem] = useState('')
-  const [price, setPrice] = useState('')
+  const [item, setItem] = useState(initial?.item ?? '')
+  const [price, setPrice] = useState(initial ? amountToInput(initial.price) : '')
   const [installmentTotal, setInstallmentTotal] = useState('')
   const [maxInstallments, setMaxInstallments] = useState('')
   const [available, setAvailable] = useState(known !== null ? amountToInput(known) : '')

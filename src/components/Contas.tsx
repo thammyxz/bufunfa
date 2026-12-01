@@ -99,7 +99,10 @@ export function FaturaLinhas({ groups, onOpen, expanded }: { groups: InvoiceGrou
         return (
           <div key={g.id} className="fatura">
             <button type="button" className="fatura-main" onClick={() => onOpen?.(g)}>
-              <div style={{ minWidth: 0 }}>
+              <span className="bank-tile" style={{ background: BANK_COLOR[g.id as Bank] ?? BANK_COLOR.outro }} aria-hidden="true">
+                <Icon name="card" size={20} />
+              </span>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <div className="name">{g.name}</div>
                 <div className="sub">
                   {g.configured ? `fecha ${DAY_MONTH.format(open.closing)}, vence ${DAY_MONTH.format(open.due)}` : 'dias da fatura ainda não conhecidos'}

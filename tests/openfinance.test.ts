@@ -35,6 +35,24 @@ describe('cartão de crédito', () => {
   })
 })
 
+describe('parcela futura pendente (Inter)', () => {
+  it('vem com a data da compra e vai para o mês em que é cobrada', () => {
+    const r = mapPluggyTx(
+      { id: 'p3', description: 'LOJA EXEMPLO SAO PAULO BRA', amount: 120, date: '2026-09-15T13:00:00.000Z', type: 'DEBIT', status: 'PENDING', creditCardMetadata: { installmentNumber: 3, totalInstallments: 3, purchaseDate: '2026-09-15T13:00:00.000Z', cardNumber: '4242' } },
+      card,
+    )
+    expect('tx' in r && r.tx).toMatchObject({ day: '2026-11-15', installmentNumber: 3, installmentTotal: 3 })
+  })
+
+  it('parcela já lançada fica na data que o banco mandou', () => {
+    const r = mapPluggyTx(
+      { id: 'p2', description: 'LOJA EXEMPLO SAO PAULO BRA', amount: 120, date: '2026-10-16T03:00:00.000Z', type: 'DEBIT', status: 'POSTED', creditCardMetadata: { installmentNumber: 2, totalInstallments: 3, purchaseDate: '2026-09-15T13:00:00.000Z' } },
+      card,
+    )
+    expect('tx' in r && r.tx).toMatchObject({ day: '2026-10-16' })
+  })
+})
+
 describe('parcelas na data da compra (Inter)', () => {
   const parcela = (n: number, day: string, extra: Partial<MappedTx> = {}): MappedTx => ({
     kind: 'expense',

@@ -212,6 +212,32 @@ export async function namePending(db: Db, userId: string): Promise<{ named: numb
   return { named }
 }
 
+export const ESTIMATE_SYSTEM = `Você ajuda uma pessoa no Brasil a planejar um gasto futuro (viagem, festa, presente, curso, reforma…).
+Estime um valor MÉDIO e realista em reais para cada item, com preços de hoje no Brasil, nem o mais barato nem o mais caro.
+- Use os itens que a pessoa listou (mantenha os nomes); se ela não listou, sugira os itens que fazem sentido (para viagem: passagem, hospedagem, alimentação, transporte no local, passeios).
+- Use os detalhes (destino, de onde sai, dias, quantas pessoas, mês). Sem a quantidade de pessoas, considere 1 pessoa; sem os dias de uma viagem, considere 5 dias. Diga o que você supôs.
+- Alta temporada (dezembro, janeiro, julho, feriados, Carnaval) costuma ser mais cara: leve em conta o mês.
+- "como_calculei" é uma frase curta com a conta (ex.: "5 noites × R$ 220 em pousada simples").
+- Não invente promoções nem nomes de empresas. Responda só o JSON pedido.`
+
+export const ESTIMATE_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['itens', 'observacao'],
+  properties: {
+    itens: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['nome', 'valor', 'como_calculei'],
+        properties: { nome: { type: 'string' }, valor: { type: 'number' }, como_calculei: { type: 'string' } },
+      },
+    },
+    observacao: { type: 'string', description: 'O que você supôs (pessoas, dias, origem) e uma dica curta' },
+  },
+}
+
 export const PLAN_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -260,6 +286,7 @@ Regras:
 - Se os dados forem poucos (menos de 2 meses), diga isso nos cuidados e seja mais conservadora.
 - Quando "a_pessoa_quer_que_voce_escolha_as_parcelas" for verdadeiro, quem decide o número de parcelas é você: escolha o menor número que deixa a sobra de todos os meses positiva com folga (sem ficar no limite), até 12x sem juros. Não pergunte nada de volta.
 - Cartões: a compra parcelada ocupa o limite do cartão pelo valor total na hora. Só sugira um cartão em que o valor caiba no "limite_disponivel" (se ele for conhecido). Se mais de um cartão couber, prefira o que acabou de fechar a fatura (a primeira parcela demora mais para vencer) e diga o melhor dia para comprar. Se nenhum cartão couber, diga isso.
+- "gastos_futuros_planejados" são gastos que a pessoa já sabe que vêm (ex.: viagem em março). O que ainda vai sair deles precisa caber nos meses até lá: desconte o "guardar_por_mes_ate_la" da sobra de cada mês e não sugira usar o dinheiro (ou o cofrinho) reservado para eles. Se a compra atrapalhar um desses planos, diga qual.
 - Em "outras_opcoes", dê 1 ou 2 alternativas diferentes da recomendada (por exemplo: à vista, menos parcelas, mais parcelas, outro cartão), com o motivo de não serem a melhor.
 - Escreva em português do Brasil, simples, valores em reais. Não invente números que não estão nos dados; mostre a conta de forma resumida.`
 

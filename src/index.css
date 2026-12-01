@@ -3984,3 +3984,583 @@ details.siri[open] > summary svg:last-child {
   border-radius: 14px;
   background: var(--surface-2);
 }
+
+/* ---------- Gastos futuros ---------- */
+.fut-list {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 1000px) {
+  .fut-list {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+.fut-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+}
+
+.fut-empty > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.fut-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: var(--accent-soft);
+  flex: none;
+}
+
+.fut-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.fut-top .grow {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.fut-top .grow b {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.fut-total {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.fut-total b {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.fut-bar {
+  display: flex;
+  height: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-3);
+  margin: 12px 0 8px;
+}
+
+.fut-bar .paid {
+  background: var(--income-fill);
+}
+
+.fut-bar .res {
+  background: var(--accent);
+}
+
+.fut-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.fut-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  min-height: 34px;
+}
+
+.fut-items label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.fut-items input,
+.fut-row input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--income-fill);
+  flex: none;
+}
+
+.fut-items .paid {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.fut-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.fut-note b {
+  font-weight: 800;
+}
+
+.fut-done-toggle {
+  margin: 10px 2px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-fg);
+}
+
+.fut-icons .chip {
+  font-size: 18px;
+  padding: 0 11px;
+}
+
+.fut-rows {
+  display: grid;
+  gap: 8px;
+}
+
+.fut-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 96px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.fut-hint {
+  grid-column: 2 / -1;
+  margin-top: -4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.fut-del {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.fut-rows-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.fut-rows-foot b {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.fut-ai {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+.fut-ai .input {
+  background: var(--surface);
+}
+
+.cal-plan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  font-size: 18px;
+}
+
+.cal-plan .grow {
+  flex: 1;
+  display: grid;
+  font-size: 14px;
+}
+
+.cal-plan > b {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ---------- Monitor de passagens ---------- */
+.voo {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.voo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13.5px;
+}
+
+.voo-head svg {
+  color: var(--accent-fg);
+}
+
+.voo-head .muted {
+  flex-basis: 100%;
+  font-size: 12.5px;
+}
+
+.voo-best {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.voo-best b {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--income);
+}
+
+.voo-best .muted {
+  font-size: 13px;
+}
+
+.voo-best a {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--accent-fg);
+  white-space: nowrap;
+}
+
+.voo-dates {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.voo-dates b {
+  color: var(--text);
+}
+
+.voo-spark {
+  display: block;
+  margin: 8px 0 2px;
+  max-width: 420px;
+}
+
+.voo-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.voo-days span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.voo-days b {
+  color: var(--text);
+  font-weight: 750;
+}
+
+.voo-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.voo-fields {
+  margin-top: 16px;
+  padding: 4px 14px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.voo-fields .toggle-row {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.voo-fields .input {
+  background: var(--surface);
+}
+
+.place-field {
+  position: relative;
+}
+
+.place-list {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 16px 32px -12px rgba(28, 26, 58, 0.35);
+  display: grid;
+}
+
+.place-list button {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.place-list button b {
+  display: inline-block;
+  min-width: 38px;
+  color: var(--accent-fg);
+}
+
+.voo-best {
+  flex-wrap: wrap;
+}
+
+.voo-best .muted {
+  white-space: nowrap;
+}
+
+.voo-best a {
+  margin-left: auto;
+}
+
+.voo-foot .btn {
+  white-space: nowrap;
+}
+
+.voo-fields input[type='date'] {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Faturas e parcelas: respiro dentro da caixa, ícone do banco e da categoria */
+.list > .fatura .fatura-main {
+  padding: 14px 16px;
+  justify-content: flex-start;
+}
+
+.fatura-main .bank-tile {
+  margin-right: 0;
+}
+
+.list > .fatura .fatura-closed {
+  margin: -2px 16px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+}
+
+.list > .fatura .fatura-more {
+  padding: 0 16px 14px;
+}
+
+.list > .plan-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+}
+
+.plan-row .plan-body-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-row .cat-icon {
+  border-radius: 12px;
+  flex: none;
+}
+
+/* Resumo: linha dos gastos futuros */
+.fut-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.fut-line > svg:first-child {
+  flex: none;
+  color: var(--accent-fg);
+}
+
+.fut-line > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.fut-line b {
+  font-weight: 800;
+  color: var(--accent-fg);
+}
+
+.fut-line > svg:last-child {
+  flex: none;
+  color: var(--faint);
+}
+
+/* ---------- Monitor de hospedagem ---------- */
+.voo.hotel {
+  margin-top: 8px;
+}
+
+.voo-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  font-size: 12.5px;
+}
+
+.hotel-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.hotel-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.hotel-name {
+  display: grid;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.hotel-name a {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hotel-name .muted svg {
+  color: #f0a500;
+  vertical-align: -1px;
+}
+
+.hotel-list b {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------- Monitor de produto ---------- */
+.prod-pick {
+  display: grid;
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.prod-pick button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  border: 2px solid transparent;
+}
+
+.prod-pick button[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.prod-pick-t {
+  display: grid;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.prod-pick b {
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.voo.prod .voo-head b {
+  font-size: 13.5px;
+}
+
+.voo-foot .row .btn {
+  white-space: nowrap;
+}
+
+.voo.prod .voo-foot {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.voo.prod .voo-foot > .small {
+  flex-basis: 100%;
+}
+
+.voo.prod .voo-foot .row {
+  margin-left: auto;
+}
+
+.voo-fields .chip {
+  background: var(--surface);
+}
+
+.voo-fields .chip[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}

@@ -247,6 +247,50 @@ export function createDemoClient() {
             },
             error: null,
           }
+        if (opts?.body?.action === 'flights-places')
+          return {
+            data: {
+              ok: true,
+              places: [
+                { code: 'SAO', name: 'São Paulo', label: 'São Paulo (todos os aeroportos)', airports: 'GRU,CGH,VCP' },
+                { code: 'GRU', name: 'São Paulo', label: 'Guarulhos (GRU), São Paulo', airports: 'GRU' },
+              ],
+            },
+            error: null,
+          }
+        if (opts?.body?.action === 'products-search')
+          return {
+            data: {
+              ok: true,
+              note: null,
+              offers: [
+                { title: 'Playstation 5 Slim Digital Edition', store: 'LG Importados', price: 4511.62, url: null, source: 'google' },
+                { title: 'Console Sony PlayStation 5 Edição Digital Slim', store: 'Kabum!', price: 4370.07, url: null, source: 'kabum', pix: true },
+                { title: 'Sony PlayStation 5 Slim 1TB cor branco', store: 'Mercado Livre', price: 4590.9, url: null, source: 'google' },
+                { title: 'PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony', store: 'Amazon', price: 4859.02, url: null, source: 'google' },
+              ],
+            },
+            error: null,
+          }
+        if (opts?.body?.action === 'products-check') return { data: { ok: true, best: (db.product_watches[0] as { best: unknown }).best, error: null }, error: null }
+        if (opts?.body?.action === 'hotels-check') return { data: { ok: true, best: (db.hotel_watches[0] as { best: unknown }).best, error: null }, error: null }
+        if (opts?.body?.action === 'flights-check') return { data: { ok: true, best: (db.flight_watches[0] as { best: unknown }).best, error: null }, error: null }
+        if (opts?.body?.action === 'estimate-plan')
+          return {
+            data: {
+              ok: true,
+              estimate: {
+                itens: [
+                  { nome: 'Passagem', valor: 1150, como_calculei: 'ida e volta São Paulo–Salvador em março, preço médio' },
+                  { nome: 'Hospedagem', valor: 1100, como_calculei: '5 noites × R$ 220 em pousada simples' },
+                  { nome: 'Alimentação', valor: 750, como_calculei: '5 dias × R$ 150' },
+                  { nome: 'Transporte no local', valor: 250, como_calculei: 'aplicativo e ônibus' },
+                ],
+                observacao: 'Supus 1 pessoa, 5 dias, saindo de São Paulo. Março é depois do Carnaval: costuma ser mais barato.',
+              },
+            },
+            error: null,
+          }
         return { data: { ok: true, created: 0, results: [] }, error: null }
       },
     },
@@ -258,4 +302,72 @@ export function createDemoClient() {
       signOut: async () => ({ error: null }),
     },
   }
+}
+
+// Gasto futuro de exemplo: viagem daqui a 3 meses, passagem já paga, ligada ao cofrinho
+db.planned_expenses = [
+  {
+    id: 'p1', user_id: uid, name: 'Viagem para Salvador', icon: '✈️',
+    month: `${new Date(now.getFullYear(), now.getMonth() + 3, 1).getFullYear()}-${String(new Date(now.getFullYear(), now.getMonth() + 3, 1).getMonth() + 1).padStart(2, '0')}-01`,
+    items: [
+      { nome: 'Passagem', valor: 1200, pago: true },
+      { nome: 'Hospedagem', valor: 1000, pago: false },
+      { nome: 'Alimentação', valor: 800, pago: false },
+    ],
+    reserve_id: null, notes: '5 dias, saindo de São Paulo', done: false, created_at: now.toISOString(),
+  },
+]
+
+// Monitor de passagens da viagem de exemplo, com 10 dias de histórico
+{
+  const m = (db.planned_expenses[0] as { month: string }).month.slice(0, 7)
+  const d = (n: number) => `${m}-${String(n).padStart(2, '0')}`
+  const best = { depart: d(10), ret: d(15), price: 980, source: 'google', url: 'https://www.google.com/travel/flights', airline: 'GOL' }
+  db.flight_watches = [
+    {
+      id: 'w1', user_id: uid, plan_id: 'p1', origin: 'SAO', origin_name: 'São Paulo', origin_airports: 'GRU,CGH,VCP', destination: 'SSA', destination_name: 'Salvador', destination_airports: 'SSA',
+      depart_from: d(5), depart_to: d(20), nights: 5, adults: 1, target_price: 900, best,
+      top: [best, { ...best, depart: d(12), ret: d(17), price: 1020, source: 'aviasales' }, { ...best, depart: d(6), ret: d(11), price: 1060 }, { ...best, depart: d(18), ret: d(23), price: 1110 }],
+      active: true, last_checked_at: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 1).toISOString(), last_error: null,
+    },
+  ]
+  const hist = [1180, 1150, 1160, 1120, 1090, 1095, 1040, 1010, 1010, 980]
+  db.flight_prices = hist.map((price, i) => ({ watch_id: 'w1', user_id: uid, day: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (hist.length - 1 - i)).toISOString().slice(0, 10), price }))
+}
+
+// Monitor de hospedagem da viagem de exemplo
+{
+  const w = db.flight_watches[0] as { best: { depart: string; ret: string } }
+  const top = [
+    { name: 'Pousada Mar Azul', rating: 4.3, reviews: 1240, total: 1131, perNight: 226, url: 'https://www.google.com/travel/hotels' },
+    { name: 'Hotel Farol da Barra', rating: 4.1, reviews: 2865, total: 1290, perNight: 258, url: 'https://www.google.com/travel/hotels' },
+    { name: 'Rio Vermelho Suites', rating: 4.6, reviews: 636, total: 1480, perNight: 296, url: 'https://www.google.com/travel/hotels' },
+  ]
+  db.hotel_watches = [
+    {
+      id: 'h1', user_id: uid, plan_id: 'p1', place: 'Salvador', min_rating: 4, max_per_night: null, check_in: w.best.depart, check_out: w.best.ret,
+      best: top[0], top, active: true, last_checked_at: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 2).toISOString(), last_error: null, note: null,
+    },
+  ]
+  const hist = [1290, 1250, 1250, 1210, 1180, 1131]
+  db.hotel_prices = hist.map((price, i) => ({ watch_id: 'h1', user_id: uid, day: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (hist.length - 1 - i)).toISOString().slice(0, 10), price }))
+}
+
+// Monitor de produto: um PS5 planejado
+{
+  const m = new Date(now.getFullYear(), now.getMonth() + 4, 1)
+  db.planned_expenses.push({ id: 'p9', user_id: uid, name: 'PS5', icon: '🎮', month: `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}-01`, items: [{ nome: 'PS5', valor: 4590.9, pago: false }], reserve_id: null, notes: null, done: false, created_at: now.toISOString() })
+  const top = [
+    { title: 'Sony PlayStation 5 Slim 1TB cor branco', store: 'Mercado Livre', price: 4590.9, url: 'https://www.mercadolivre.com.br', source: 'google' },
+    { title: 'PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony', store: 'Amazon', price: 4859.02, url: 'https://www.amazon.com.br', source: 'google' },
+    { title: 'Console PlayStation 5 Slim com leitor de disco', store: 'Kabum!', price: 4899.9, url: 'https://www.kabum.com.br', source: 'kabum', pix: true },
+  ]
+  db.product_watches = [
+    {
+      id: 'pw1', user_id: uid, plan_id: 'p9', query: 'playstation 5 slim', ref_title: 'Sony PlayStation 5 Slim 1TB cor branco', ref_price: 4590.9, stores: [], target_price: 4300,
+      best: top[0], top, active: true, last_checked_at: new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 3).toISOString(), last_error: null, note: null,
+    },
+  ]
+  const hist = [4899, 4899, 4799, 4790, 4690, 4690, 4590.9]
+  db.product_prices = hist.map((price, i) => ({ watch_id: 'pw1', user_id: uid, day: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (hist.length - 1 - i)).toISOString().slice(0, 10), price }))
 }

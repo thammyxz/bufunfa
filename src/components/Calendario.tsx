@@ -7,6 +7,8 @@ import { buildInvoices, buildRecurringList, type RecurringRow } from '../lib/pla
 import { supabase } from '../lib/supabase'
 import { merchantKey } from '../../supabase/functions/_shared/categorize'
 import type { Transaction } from '../lib/types'
+import { fetchPlanned } from './Futuros'
+import { summarize, type Planned } from '../../supabase/functions/_shared/futuros'
 
 const SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 const WEEK = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -37,6 +39,7 @@ export function Calendario({ value, onChange, onClose }: { value: Month; onChang
   const [txs, setTxs] = useState<Transaction[] | null>(null)
   const [rangeTxs, setRangeTxs] = useState<Transaction[] | null>(null)
   const [recRows, setRecRows] = useState<RecurringRow[] | null>(null)
+  const [planned, setPlanned] = useState<Planned[]>([])
   const [picked, setPicked] = useState<string | null>(() => {
     const m = import.meta.env.VITE_DEMO === '1' ? /\/cal-(\d+)/.exec(location.hash) : null
     return m ? keyOf(value.year, value.month, Number(m[1])) : null
@@ -55,6 +58,12 @@ export function Calendario({ value, onChange, onClose }: { value: Month; onChang
       alive = false
     }
   }, [view, version])
+
+  useEffect(() => {
+    fetchPlanned()
+      .then(setPlanned)
+      .catch(() => {})
+  }, [version])
 
   // Para o que ainda vai vencer: faturas e contas fixas
   useEffect(() => {
@@ -157,6 +166,21 @@ export function Calendario({ value, onChange, onClose }: { value: Month; onChang
         <span>Gasto no mês</span>
         <b className="num">{txs ? money(monthOut) : '…'}</b>
       </div>
+      {planned
+        .filter((p) => !p.done && p.month.slice(0, 7) === keyOf(view.year, view.month, 1).slice(0, 7))
+        .map((p) => {
+          const s = summarize(p, null, today)
+          return (
+            <div key={p.id} className="cal-plan">
+              <span aria-hidden="true">{p.icon}</span>
+              <span className="grow">
+                <b>{p.name}</b>
+                <span className="small muted">gasto planejado para este mês</span>
+              </span>
+              <b className="num">{money(s.falta > 0 ? s.falta : s.total)}</b>
+            </div>
+          )
+        })}
 
       <div className="cal-grid" role="grid" aria-label="Dias do mês">
         {WEEK.map((w, i) => (

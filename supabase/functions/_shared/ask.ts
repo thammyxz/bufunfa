@@ -1,5 +1,6 @@
 // "Pergunte à IA": o Claude consulta os dados da pessoa por ferramentas e responde em português.
 
+import { normalizeItems, summarize } from './futuros.ts'
 import type { Account, Transaction } from './types.ts'
 import { aiKey, MODEL_SMART } from './ai.ts'
 import { buildInvoices, monthKey } from './plan.ts'
@@ -50,7 +51,7 @@ const TOOLS = [
   },
   {
     name: 'saldos_e_faturas',
-    description: 'Saldo agora em cada conta, quanto está nos cofrinhos, faturas abertas dos cartões (valor, fechamento, vencimento, limite livre) e metas.',
+    description: 'Saldo agora em cada conta, quanto está nos cofrinhos, faturas abertas dos cartões (valor, fechamento, vencimento, limite livre), metas e gastos futuros planejados (ex.: viagem em março, com o que já foi pago e quanto guardar por mês).',
     input_schema: { type: 'object', additionalProperties: false, properties: {} },
   },
 ]
@@ -135,10 +136,11 @@ async function runTool(db: Db, userId: string, name: string, input: Record<strin
     const today = new Date(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
     const from = new Date(today.getFullYear(), today.getMonth() - 3, 1).toISOString()
     const to = new Date(today.getFullYear(), today.getMonth() + 3, 1).toISOString()
-    const [{ data: txs }, { data: reserves }, { data: goals }] = await Promise.all([
+    const [{ data: txs }, { data: reserves }, { data: goals }, { data: planned }] = await Promise.all([
       db.from('transactions').select('*').eq('user_id', userId).eq('ignored', false).gte('occurred_at', from).lt('occurred_at', to).limit(5000),
-      db.from('reserves').select('name, amount').eq('user_id', userId),
+      db.from('reserves').select('id, name, amount').eq('user_id', userId),
       db.from('goals').select('name, target, deadline, reserve_id').eq('user_id', userId).eq('archived', false),
+      db.from('planned_expenses').select('name, month, items, reserve_id').eq('user_id', userId).eq('done', false).order('month'),
     ])
     const accs = ((accounts ?? []) as Account[]).map((a) => ({
       ...a,
@@ -166,6 +168,11 @@ async function runTool(db: Db, userId: string, name: string, input: Record<strin
         limite_livre: g.availableLimit,
       })),
       metas: (goals ?? []).map((g: { name: string; target: number; deadline: string | null }) => ({ nome: g.name, alvo: Number(g.target), prazo: g.deadline })),
+      gastos_futuros: (planned ?? []).map((p: { name: string; month: string; items: unknown; reserve_id: string | null }) => {
+        const res = (reserves ?? []).find((r: { id?: string }) => r.id === p.reserve_id) as { amount: number } | undefined
+        const s = summarize({ month: p.month, items: normalizeItems(p.items) }, res ? Number(res.amount) : null, today)
+        return { nome: p.name, mes: String(p.month).slice(0, 7), itens: normalizeItems(p.items), total: s.total, ja_pago: s.pago, ainda_vai_sair: s.falta, cofrinho_cobre: s.cofrinho, guardar_por_mes: s.porMes }
+      }),
     }
   }
   return { erro: 'ferramenta desconhecida' }
