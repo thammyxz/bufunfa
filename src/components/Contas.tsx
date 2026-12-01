@@ -65,7 +65,15 @@ export function CartoesTiles({ groups, onOpen }: { groups: InvoiceGroup[]; onOpe
                 <span className="lim">
                   <i style={{ width: `${used}%` }} />
                 </span>
-                <span className="d">{used < 0.5 ? 'limite todo livre' : `${Math.round(used)}% do limite usado`}</span>
+                {g.availableLimit !== null && (
+                  <span className="avail">
+                    <b className="num">{money(g.availableLimit)}</b> disponível
+                  </span>
+                )}
+                <span className="d">
+                  {g.creditLimit ? <span className="num">de {money(g.creditLimit)}</span> : null}
+                  {used < 0.5 ? ' · todo livre' : ` · ${Math.round(used)}% usado`}
+                </span>
               </>
             )}
             {closed && (

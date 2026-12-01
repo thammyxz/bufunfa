@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Sheet, useToast } from './ui'
+import { Icon, Sheet, useToast } from './ui'
 import { useData } from '../lib/data'
 import { callFunction } from '../lib/fn'
 import { amountToInput, money, parseAmount } from '../lib/format'
@@ -13,9 +13,11 @@ interface Plan {
   valor_parcela: number
   total_pago: number
   quando: string
+  cartao?: string
   folga_mensal_depois: number
   explicacao: string
   cuidados: string[]
+  outras_opcoes?: Array<{ titulo: string; entrada: number; parcelas: number; valor_parcela: number; total_pago: number; folga_mensal_depois: number; por_que_nao_e_a_melhor: string }>
 }
 
 const VERDICT: Record<Plan['veredito'], { label: string; tone: string }> = {
@@ -45,14 +47,13 @@ export function PossoComprar({ onClose }: { onClose: () => void }) {
 
   async function ask() {
     const p = parseAmount(price)
-    if (!item.trim()) return setError('Diga o que você quer comprar.')
-    if (!p || p <= 0) return setError('Informe o preço.')
+    if (!p || p <= 0) return setError('Diga quanto custa.')
     setBusy(true)
     setError(null)
     try {
       const r = await callFunction<{ plan: Plan; context: { meses: number } }>('ai', {
         action: 'plan-purchase',
-        item: item.trim(),
+        item: item.trim() || 'uma compra',
         price: p,
         installmentTotal: parseAmount(installmentTotal),
         maxInstallments: Number(maxInstallments) || null,
@@ -84,26 +85,38 @@ export function PossoComprar({ onClose }: { onClose: () => void }) {
       {!plan ? (
         <>
           <p className="small muted" style={{ marginTop: 0 }}>
-            A IA olha o que você tem, quanto ganha e gasta, seus fixos e as parcelas que já estão nas próximas faturas, e diz como pagar sem ficar no aperto.
+            Diga só quanto custa. A IA olha seu saldo, o limite dos cartões, seus fixos e as parcelas que já vêm por aí, e diz como pagar: à vista ou em quantas vezes, e em qual cartão.
           </p>
+          <label className="amount-input posso-price">
+            <span>R$</span>
+            <input
+              inputMode="decimal"
+              placeholder="0,00"
+              autoFocus
+              aria-label="Quanto custa"
+              style={{ width: `${Math.max(4, price.length) * 0.62 + 0.3}em` }}
+              value={price}
+              onChange={(e) => setPrice(e.target.value.replace(/[^\d.,]/g, ''))}
+            />
+          </label>
           <label className="field">
-            <span className="label">O que é</span>
+            <span className="label">O que é (opcional)</span>
             <input className="input" value={item} onChange={(e) => setItem(e.target.value)} placeholder="Ex.: iPhone, sofá, viagem" />
           </label>
+          <details className="more">
+            <summary>
+              <Icon name="down" size={16} /> Já sei as condições da loja (opcional)
+            </summary>
           <div className="btn-row">
             <label className="field">
-              <span className="label">Preço à vista</span>
-              <input className="input num" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.,]/g, ''))} placeholder="0,00" />
+              <span className="label">Em até quantas vezes</span>
+              <input className="input num" inputMode="numeric" maxLength={2} value={maxInstallments} onChange={(e) => setMaxInstallments(e.target.value.replace(/\D/g, ''))} placeholder="A IA escolhe" />
             </label>
             <label className="field">
-              <span className="label">Em até quantas vezes</span>
-              <input className="input num" inputMode="numeric" maxLength={2} value={maxInstallments} onChange={(e) => setMaxInstallments(e.target.value.replace(/\D/g, ''))} placeholder="Ex.: 10" />
+              <span className="label">Total no parcelado</span>
+              <input className="input num" inputMode="decimal" value={installmentTotal} onChange={(e) => setInstallmentTotal(e.target.value.replace(/[^\d.,]/g, ''))} placeholder="Se tiver juros" />
             </label>
           </div>
-          <label className="field">
-            <span className="label">Total no parcelado (se for diferente)</span>
-            <input className="input num" inputMode="decimal" value={installmentTotal} onChange={(e) => setInstallmentTotal(e.target.value.replace(/[^\d.,]/g, ''))} placeholder="Deixe vazio se for sem juros" />
-          </label>
           <div className="btn-row">
             <label className="field">
               <span className="label">Tenho disponível agora</span>
@@ -115,9 +128,14 @@ export function PossoComprar({ onClose }: { onClose: () => void }) {
             </label>
           </div>
           {known !== null && <p className="small muted">O saldo veio das suas contas pelo Open Finance; pode ajustar.</p>}
+          </details>
           {error && <div className="error">{error}</div>}
           <button type="button" className="btn primary" style={{ marginTop: 20 }} onClick={ask} disabled={busy}>
-            {busy ? 'Pensando… (uns 20 segundos)' : '✨ Perguntar à IA'}
+            {busy ? 'Pensando… (uns 20 segundos)' : (
+              <>
+                <Icon name="sparkles" size={18} /> Como devo pagar?
+              </>
+            )}
           </button>
         </>
       ) : (
@@ -145,6 +163,12 @@ export function PossoComprar({ onClose }: { onClose: () => void }) {
             </div>
           </div>
           <div className="note">
+            {plan.cartao ? (
+              <>
+                <b style={{ color: 'var(--text)' }}>Cartão:</b> {plan.cartao}
+                <br />
+              </>
+            ) : null}
             <b style={{ color: 'var(--text)' }}>Quando:</b> {plan.quando}
           </div>
           <p style={{ fontSize: 15, lineHeight: 1.5 }}>{plan.explicacao}</p>
@@ -157,10 +181,26 @@ export function PossoComprar({ onClose }: { onClose: () => void }) {
               ))}
             </ul>
           )}
+          {plan.outras_opcoes && plan.outras_opcoes.length > 0 && (
+            <div className="posso-alts">
+              <h3>Outras formas</h3>
+              {plan.outras_opcoes.map((o, i) => (
+                <div key={i} className="posso-alt">
+                  <div className="row" style={{ justifyContent: 'space-between', gap: 10 }}>
+                    <b>{o.titulo}</b>
+                    <span className="num" style={{ color: o.folga_mensal_depois < 0 ? 'var(--danger)' : 'var(--muted)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                      sobra {money(o.folga_mensal_depois)}/mês
+                    </span>
+                  </div>
+                  <span className="small muted">{o.por_que_nao_e_a_melhor}</span>
+                </div>
+              ))}
+            </div>
+          )}
           {meta && meta.meses < 2 && <p className="small" style={{ color: 'var(--warn)' }}>Ainda há pouco histórico no app; a conta fica mais certeira com uns 2 meses de dados.</p>}
           <p className="small muted">É uma sugestão a partir dos seus dados, não uma garantia. Confira os números antes de decidir.</p>
           {(plan.veredito === 'esperar' || plan.veredito === 'nao_recomendo') && (
-            <button type="button" className="btn primary" style={{ marginTop: 8 }} onClick={makeGoal}>
+            <button type="button" className="btn primary" style={{ marginTop: 8 }} onClick={makeGoal} disabled={!item.trim()}>
               Criar meta para juntar {money(parseAmount(price) ?? 0)}
             </button>
           )}

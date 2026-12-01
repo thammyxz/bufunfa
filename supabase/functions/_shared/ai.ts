@@ -215,7 +215,7 @@ export async function namePending(db: Db, userId: string): Promise<{ named: numb
 export const PLAN_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['veredito', 'titulo', 'entrada', 'parcelas', 'valor_parcela', 'total_pago', 'quando', 'folga_mensal_depois', 'explicacao', 'cuidados'],
+  required: ['veredito', 'titulo', 'entrada', 'parcelas', 'valor_parcela', 'total_pago', 'quando', 'cartao', 'folga_mensal_depois', 'explicacao', 'cuidados', 'outras_opcoes'],
   properties: {
     veredito: { type: 'string', enum: ['a_vista', 'parcelado', 'entrada_e_parcelas', 'esperar', 'nao_recomendo'] },
     titulo: { type: 'string', description: 'Uma frase curta com a recomendação, ex.: "Dá: R$ 600 à vista + 6x de R$ 150"' },
@@ -223,10 +223,29 @@ export const PLAN_SCHEMA = {
     parcelas: { type: 'integer', description: 'Número de parcelas (0 se à vista)' },
     valor_parcela: { type: 'number' },
     total_pago: { type: 'number' },
-    quando: { type: 'string', description: 'Agora, ou a partir de quando faz sentido comprar' },
+    quando: { type: 'string', description: 'Agora, ou a partir de quando faz sentido comprar (se for no cartão, o melhor dia: logo depois do fechamento)' },
+    cartao: { type: 'string', description: 'Em qual cartão passar (nome do banco), ou "" se for à vista no Pix/débito ou se não houver dados de cartão' },
     folga_mensal_depois: { type: 'number', description: 'Quanto sobra por mês, em média, depois dessa compra nos meses das parcelas' },
     explicacao: { type: 'string', description: '3 a 5 frases simples explicando a conta' },
     cuidados: { type: 'array', items: { type: 'string' } },
+    outras_opcoes: {
+      type: 'array',
+      description: 'Outras 1 ou 2 formas de pagar que também dariam (ou não), diferentes da recomendada, para comparar',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['titulo', 'entrada', 'parcelas', 'valor_parcela', 'total_pago', 'folga_mensal_depois', 'por_que_nao_e_a_melhor'],
+        properties: {
+          titulo: { type: 'string', description: 'Ex.: "10x de R$ 120 no Nubank"' },
+          entrada: { type: 'number' },
+          parcelas: { type: 'integer' },
+          valor_parcela: { type: 'number' },
+          total_pago: { type: 'number' },
+          folga_mensal_depois: { type: 'number' },
+          por_que_nao_e_a_melhor: { type: 'string', description: 'Uma frase curta' },
+        },
+      },
+    },
   },
 }
 
@@ -239,5 +258,8 @@ Regras:
 - Uma entrada à vista + parcelas é útil quando a parcela cheia apertaria o mês.
 - Se não der com segurança, diga "esperar" e a partir de quando daria, ou "nao_recomendo" se não couber no orçamento.
 - Se os dados forem poucos (menos de 2 meses), diga isso nos cuidados e seja mais conservadora.
+- Quando "a_pessoa_quer_que_voce_escolha_as_parcelas" for verdadeiro, quem decide o número de parcelas é você: escolha o menor número que deixa a sobra de todos os meses positiva com folga (sem ficar no limite), até 12x sem juros. Não pergunte nada de volta.
+- Cartões: a compra parcelada ocupa o limite do cartão pelo valor total na hora. Só sugira um cartão em que o valor caiba no "limite_disponivel" (se ele for conhecido). Se mais de um cartão couber, prefira o que acabou de fechar a fatura (a primeira parcela demora mais para vencer) e diga o melhor dia para comprar. Se nenhum cartão couber, diga isso.
+- Em "outras_opcoes", dê 1 ou 2 alternativas diferentes da recomendada (por exemplo: à vista, menos parcelas, mais parcelas, outro cartão), com o motivo de não serem a melhor.
 - Escreva em português do Brasil, simples, valores em reais. Não invente números que não estão nos dados; mostre a conta de forma resumida.`
 

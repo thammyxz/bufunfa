@@ -35,7 +35,7 @@ async function financialContext(userId: string, availableOverride: number | null
   const to = new Date(now.getFullYear(), now.getMonth() + 13, 1)
   const [{ data: txs }, { data: accounts }, { data: settings }, { data: recurring }, { data: goals }, { data: entries }] = await Promise.all([
     db.from('transactions').select('kind, amount, occurred_at, installment_total, account_id').eq('user_id', userId).eq('ignored', false).gte('occurred_at', from.toISOString()).lt('occurred_at', to.toISOString()),
-    db.from('accounts').select('id, name, type, balance, balance_updated_at, archived').eq('user_id', userId),
+    db.from('accounts').select('id, name, bank, type, balance, balance_updated_at, archived, credit_limit, available_limit, closing_day, due_day').eq('user_id', userId),
     db.from('user_settings').select('monthly_limit, reserve_min').eq('user_id', userId).maybeSingle(),
     db.from('recurring').select('name, amount, status').eq('user_id', userId).eq('status', 'confirmado'),
     db.from('goals').select('id, name, target, deadline').eq('user_id', userId).eq('archived', false),
@@ -70,6 +70,24 @@ async function financialContext(userId: string, availableOverride: number | null
   for (const e of entries ?? []) saved.set(e.goal_id, (saved.get(e.goal_id) ?? 0) + Number(e.amount))
   const cur = perMonth.get(current) ?? { income: 0, expense: 0, installments: 0 }
 
+  // Cartões: limite livre (um por banco, porque os cartões do mesmo banco dividem o limite) e dias da fatura
+  const BANK: Record<string, string> = { inter: 'Inter', nubank: 'Nubank', mercadopago: 'Mercado Pago' }
+  const cards = new Map<string, { cartao: string; limite_total: number | null; limite_disponivel: number | null; fecha_dia: number | null; vence_dia: number | null }>()
+  for (const a of accounts ?? []) {
+    if (a.type !== 'credito' || a.archived) continue
+    const k = a.bank === 'outro' ? a.id : a.bank
+    const prev = cards.get(k)
+    const lim = a.credit_limit === null || a.credit_limit === undefined ? null : Number(a.credit_limit)
+    if (prev && prev.limite_total !== null) continue
+    cards.set(k, {
+      cartao: BANK[a.bank] ?? a.name,
+      limite_total: lim,
+      limite_disponivel: a.available_limit === null || a.available_limit === undefined ? null : Number(a.available_limit),
+      fecha_dia: a.closing_day ?? prev?.fecha_dia ?? null,
+      vence_dia: a.due_day ?? prev?.vence_dia ?? null,
+    })
+  }
+
   return {
     hoje: now.toISOString().slice(0, 10),
     dinheiro_disponivel_agora: availableOverride ?? (bankBalances.length ? r2(balanceFromBanks) : null),
@@ -85,6 +103,7 @@ async function financialContext(userId: string, availableOverride: number | null
     mes_atual: { ganhos_ate_agora: r2(cur.income), gastos_ate_agora: r2(cur.expense) },
     gastos_fixos_confirmados: (recurring ?? []).map((r) => ({ nome: r.name, valor: Number(r.amount ?? 0) })),
     parcelas_futuras_por_mes: committed,
+    cartoes_de_credito: [...cards.values()],
     metas: (goals ?? []).map((g) => ({ nome: g.name, alvo: Number(g.target), guardado: r2(saved.get(g.id) ?? 0), prazo: g.deadline })),
   }
 }
@@ -141,9 +160,9 @@ Deno.serve(async (req) => {
     }
 
     if (body.action === 'plan-purchase') {
-      const item = String(body.item ?? '').slice(0, 200).trim()
+      const item = String(body.item ?? '').slice(0, 200).trim() || 'uma compra'
       const price = Number(body.price)
-      if (!item || !(price > 0)) return reply(400, { ok: false, message: 'Diga o que é e o preço.' })
+      if (!(price > 0)) return reply(400, { ok: false, message: 'Diga quanto custa.' })
       const installmentTotal = Number(body.installmentTotal) > 0 ? Number(body.installmentTotal) : null
       const maxInstallments = Number(body.maxInstallments) > 0 ? Math.min(48, Math.round(Number(body.maxInstallments))) : null
       const available = body.available !== undefined && body.available !== null && body.available !== '' && Number(body.available) >= 0 ? Number(body.available) : null
@@ -158,7 +177,8 @@ Deno.serve(async (req) => {
         compra: item,
         preco_a_vista: price,
         preco_total_parcelado: installmentTotal ?? price,
-        parcelas_maximas_oferecidas: maxInstallments ?? 'não informado (considere até 12x sem juros)',
+        parcelas_maximas_oferecidas: maxInstallments ?? 'não informado: você escolhe quantas vezes (até 12x sem juros)',
+        a_pessoa_quer_que_voce_escolha_as_parcelas: maxInstallments === null,
         juros_no_parcelado: installmentTotal && installmentTotal > price ? 'sim, o parcelado sai mais caro que à vista' : 'não',
         situacao: context,
       }

@@ -3945,3 +3945,42 @@ details.siri[open] > summary svg:last-child {
 .split-row .grow {
   flex: 1;
 }
+
+/* Cartões: limite disponível */
+.tile .avail {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.tile .avail b {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--income);
+}
+
+/* Posso comprar? */
+.posso-price {
+  margin: 6px 0 4px;
+}
+
+.posso-alts {
+  margin: 18px 0 6px;
+  display: grid;
+  gap: 8px;
+}
+
+.posso-alts h3 {
+  margin: 0 2px 2px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.posso-alt {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}

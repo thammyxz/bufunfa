@@ -363,6 +363,11 @@ export function Resumo({
                 <h2>Cartões</h2>
                 <span className="aside">
                   abertas: <span className="num">{money(invoices.reduce((s, g) => s + g.invoices[0].total, 0))}</span>
+                  {invoices.some((g) => g.availableLimit !== null) && (
+                    <>
+                      {' · '}livre: <span className="num">{money(invoices.reduce((s, g) => s + (g.availableLimit ?? 0), 0))}</span>
+                    </>
+                  )}
                 </span>
               </div>
               <CartoesTiles groups={invoices} onOpen={openInvoices} />
