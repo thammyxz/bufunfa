@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T03:43:45.461Z",
+  "title": "Design System: Bufunfa",
+  "extensions": {
+    "colorMeta": {
+      "violet": {
+        "role": "primary",
+        "displayName": "Bufunfa Violet",
+        "canonical": "#5b47d6",
+        "oklch": "oklch(50.8% 0.209 282.4)",
+        "tonalRamp": [
+          "#090a16",
+          "#1f1c4a",
+          "#392e86",
+          "#5441c7",
+          "#7365f6",
+          "#9897fd",
+          "#c2c5ff",
+          "#ebedff"
+        ],
+        "cssVar": "--accent"
+      },
+      "violet-deep": {
+        "role": "primary",
+        "displayName": "Deep Violet",
+        "canonical": "#3e2fa6",
+        "oklch": "oklch(40.5% 0.181 280.3)",
+        "tonalRamp": [
+          "#090a15",
+          "#1e1e46",
+          "#36337e",
+          "#5049ba",
+          "#6f6de8",
+          "#969bf2",
+          "#c1c6fa",
+          "#ebedfe"
+        ],
+        "cssVar": "--accent-deep"
+      },
+      "violet-mist": {
+        "role": "primary",
+        "displayName": "Violet Mist",
+        "canonical": "#e9e5fd",
+        "oklch": "oklch(93.2% 0.033 293.4)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#24232a",
+          "#403e4b",
+          "#5e5b6e",
+          "#817d92",
+          "#a5a2b2",
+          "#cbc9d2",
+          "#eeeef1"
+        ],
+        "cssVar": "--accent-soft"
+      },
+      "lavender-ground": {
+        "role": "neutral",
+        "displayName": "Lavender Ground",
+        "canonical": "#eeeff9",
+        "oklch": "oklch(95.4% 0.013 281.6)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232427",
+          "#3f3f45",
+          "#5c5d65",
+          "#7f7f88",
+          "#a3a4aa",
+          "#cacace",
+          "#eeeeef"
+        ],
+        "cssVar": "--bg"
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ],
+        "cssVar": "--surface"
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#f4f4fb",
+        "oklch": "oklch(96.9% 0.009 286.2)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242426",
+          "#3f3f43",
+          "#5d5d62",
+          "#7f7f86",
+          "#a4a4a9",
+          "#cacacd",
+          "#eeeeef"
+        ],
+        "cssVar": "--surface-2"
+      },
+      "well-deep": {
+        "role": "neutral",
+        "displayName": "Deep Well",
+        "canonical": "#e8e7f4",
+        "oklch": "oklch(93.3% 0.017 289.6)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242327",
+          "#3f3f46",
+          "#5d5c67",
+          "#807f8a",
+          "#a4a3ac",
+          "#cacacf",
+          "#eeeef0"
+        ],
+        "cssVar": "--surface-3"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#ebeaf4",
+        "oklch": "oklch(94.1% 0.013 290.7)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242426",
+          "#403f44",
+          "#5d5c64",
+          "#807f88",
+          "#a4a4aa",
+          "#cacace",
+          "#eeeeef"
+        ],
+        "cssVar": "--line"
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame",
+        "canonical": "#d8d6ea",
+        "oklch": "oklch(88.4% 0.027 290.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242329",
+          "#3f3e49",
+          "#5d5b6c",
+          "#807e90",
+          "#a4a3b0",
+          "#cac9d1",
+          "#eeeef1"
+        ],
+        "cssVar": "--frame"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1a3a",
+        "oklch": "oklch(23.9% 0.060 283.7)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#22232f",
+          "#3d3d55",
+          "#59597d",
+          "#7b7ca3",
+          "#a1a2bf",
+          "#c8c9da",
+          "#eeeef3"
+        ],
+        "cssVar": "--text"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#625f80",
+        "oklch": "oklch(50.1% 0.052 288.5)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#23222e",
+          "#3f3d52",
+          "#5c5978",
+          "#7e7c9e",
+          "#a3a1bb",
+          "#c9c9d8",
+          "#eeeef3"
+        ],
+        "cssVar": "--muted"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#6a6788",
+        "oklch": "oklch(52.9% 0.051 288.7)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#23232e",
+          "#3f3d51",
+          "#5c5978",
+          "#7f7c9e",
+          "#a3a1ba",
+          "#cac9d8",
+          "#eeeef3"
+        ],
+        "cssVar": "--faint"
+      },
+      "teal-text": {
+        "role": "secondary",
+        "displayName": "Money-In Teal (text)",
+        "canonical": "#0b8a68",
+        "oklch": "oklch(56.3% 0.112 167.5)",
+        "tonalRamp": [
+          "#060d0a",
+          "#082b20",
+          "#004c38",
+          "#036f52",
+          "#229573",
+          "#72b59b",
+          "#afd4c5",
+          "#e6f2ec"
+        ],
+        "cssVar": "--income"
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Money-In Teal",
+        "canonical": "#0f9e75",
+        "oklch": "oklch(62.1% 0.126 166.1)",
+        "tonalRamp": [
+          "#050d0a",
+          "#042c1e",
+          "#004c36",
+          "#006f51",
+          "#02976f",
+          "#6bb698",
+          "#acd6c3",
+          "#e5f2ec"
+        ],
+        "cssVar": "--income-fill"
+      },
+      "teal-mist": {
+        "role": "secondary",
+        "displayName": "Teal Mist",
+        "canonical": "#ddf5ec",
+        "oklch": "oklch(95.0% 0.028 171.2)",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#1f2623",
+          "#36433e",
+          "#4f635c",
+          "#70867e",
+          "#99a9a3",
+          "#c4cdc9",
+          "#ecefee"
+        ],
+        "cssVar": "--income-soft"
+      },
+      "coral-text": {
+        "role": "secondary",
+        "displayName": "Money-Out Coral (text)",
+        "canonical": "#c93e25",
+        "oklch": "oklch(56.3% 0.180 32.5)",
+        "tonalRamp": [
+          "#130806",
+          "#40130b",
+          "#721d0e",
+          "#a9250c",
+          "#d64a31",
+          "#e88571",
+          "#f6baad",
+          "#fde9e5"
+        ],
+        "cssVar": "--danger"
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Money-Out Coral",
+        "canonical": "#e5573a",
+        "oklch": "oklch(64.0% 0.182 33.4)",
+        "tonalRamp": [
+          "#140806",
+          "#40130a",
+          "#731d0a",
+          "#a92403",
+          "#d74a2d",
+          "#e9856f",
+          "#f6baac",
+          "#fde9e5"
+        ],
+        "cssVar": "--danger-fill"
+      },
+      "coral-mist": {
+        "role": "secondary",
+        "displayName": "Coral Mist",
+        "canonical": "#fde9e4",
+        "oklch": "oklch(94.9% 0.023 34.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282221",
+          "#483d3a",
+          "#695956",
+          "#8d7c77",
+          "#aea19e",
+          "#d0c8c7",
+          "#f0eeed"
+        ],
+        "cssVar": "--danger-soft"
+      },
+      "amber-text": {
+        "role": "secondary",
+        "displayName": "Attention Amber (text)",
+        "canonical": "#9a5b00",
+        "oklch": "oklch(53.1% 0.119 65.1)",
+        "tonalRamp": [
+          "#100a05",
+          "#341f08",
+          "#5c3504",
+          "#864f01",
+          "#b06f24",
+          "#c99a6c",
+          "#e1c5ab",
+          "#f6ede4"
+        ],
+        "cssVar": "--warn"
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Attention Amber",
+        "canonical": "#f0a81c",
+        "oklch": "oklch(78.1% 0.158 76.6)",
+        "tonalRamp": [
+          "#100a03",
+          "#332000",
+          "#563901",
+          "#7d5501",
+          "#aa7400",
+          "#cc9b4e",
+          "#e2c69d",
+          "#f6ede0"
+        ],
+        "cssVar": "--warn-fill"
+      },
+      "amber-mist": {
+        "role": "secondary",
+        "displayName": "Amber Mist",
+        "canonical": "#fdf1d8",
+        "oklch": "oklch(96.1% 0.035 85.4)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#27241c",
+          "#453f31",
+          "#665c48",
+          "#8a7f69",
+          "#aca494",
+          "#cfcac0",
+          "#f0eeeb"
+        ],
+        "cssVar": "--warn-soft"
+      },
+      "sky-text": {
+        "role": "secondary",
+        "displayName": "Sky (text)",
+        "canonical": "#2f6fd8",
+        "oklch": "oklch(55.9% 0.174 259.9)",
+        "tonalRamp": [
+          "#060b14",
+          "#0e2345",
+          "#153c7d",
+          "#1b58b9",
+          "#3c7ce6",
+          "#77a5f1",
+          "#b0ccf9",
+          "#e6effe"
+        ],
+        "cssVar": "--info"
+      },
+      "sky-mist": {
+        "role": "secondary",
+        "displayName": "Sky Mist",
+        "canonical": "#e2ecfd",
+        "oklch": "oklch(94.1% 0.025 261.1)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#212429",
+          "#3b4049",
+          "#565e6c",
+          "#788190",
+          "#9ea5b0",
+          "#c7cbd1",
+          "#edeef1"
+        ],
+        "cssVar": "--info-soft"
+      },
+      "mint-on-violet": {
+        "role": "tertiary",
+        "displayName": "On-Violet Mint",
+        "canonical": "#9ff3d2",
+        "oklch": "oklch(90.1% 0.094 167.5)",
+        "tonalRamp": [
+          "#070d0a",
+          "#0f2a20",
+          "#154a39",
+          "#186d53",
+          "#3e9275",
+          "#7cb29c",
+          "#b4d3c6",
+          "#e7f1ed"
+        ]
+      },
+      "peach-on-violet": {
+        "role": "tertiary",
+        "displayName": "On-Violet Peach",
+        "canonical": "#ffc4b6",
+        "oklch": "oklch(87.0% 0.071 33.7)",
+        "tonalRamp": [
+          "#0f0a09",
+          "#301f1b",
+          "#56362f",
+          "#7f4f44",
+          "#a67164",
+          "#c29a91",
+          "#dcc4bf",
+          "#f4eceb"
+        ]
+      },
+      "gold-on-violet": {
+        "role": "tertiary",
+        "displayName": "On-Violet Gold",
+        "canonical": "#ffd98a",
+        "oklch": "oklch(90.1% 0.106 84.7)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2e2209",
+          "#513c06",
+          "#775803",
+          "#9e7a28",
+          "#baa16e",
+          "#d7c9ac",
+          "#f3eee5"
+        ]
+      },
+      "cat-coral": {
+        "role": "tertiary",
+        "displayName": "Category Coral",
+        "canonical": "#e5573a",
+        "oklch": "oklch(64.0% 0.182 33.4)",
+        "tonalRamp": [
+          "#140806",
+          "#40130a",
+          "#731d0a",
+          "#a92403",
+          "#d74a2d",
+          "#e9856f",
+          "#f6baac",
+          "#fde9e5"
+        ]
+      },
+      "cat-green": {
+        "role": "tertiary",
+        "displayName": "Category Green",
+        "canonical": "#0f9e75",
+        "oklch": "oklch(62.1% 0.126 166.1)",
+        "tonalRamp": [
+          "#050d0a",
+          "#042c1e",
+          "#004c36",
+          "#006f51",
+          "#02976f",
+          "#6bb698",
+          "#acd6c3",
+          "#e5f2ec"
+        ]
+      },
+      "cat-blue": {
+        "role": "tertiary",
+        "displayName": "Category Blue",
+        "canonical": "#3d82f0",
+        "oklch": "oklch(62.0% 0.180 259.4)",
+        "tonalRamp": [
+          "#060b15",
+          "#0d2346",
+          "#123c7e",
+          "#1557bb",
+          "#377ce9",
+          "#74a5f3",
+          "#afccfa",
+          "#e6effe"
+        ]
+      },
+      "cat-purple": {
+        "role": "tertiary",
+        "displayName": "Category Purple",
+        "canonical": "#8b5cf6",
+        "oklch": "oklch(60.6% 0.219 292.7)",
+        "tonalRamp": [
+          "#0c0916",
+          "#27184a",
+          "#462785",
+          "#6735c5",
+          "#895af4",
+          "#a990fb",
+          "#ccc1fe",
+          "#efecff"
+        ]
+      },
+      "cat-rose": {
+        "role": "tertiary",
+        "displayName": "Category Rose",
+        "canonical": "#e8559a",
+        "oklch": "oklch(66.3% 0.193 354.6)",
+        "tonalRamp": [
+          "#13070c",
+          "#3f1026",
+          "#701644",
+          "#a41763",
+          "#d13f87",
+          "#e57fa9",
+          "#f4b6cd",
+          "#fde8ef"
+        ]
+      },
+      "cat-teal": {
+        "role": "tertiary",
+        "displayName": "Category Teal",
+        "canonical": "#14a3a0",
+        "oklch": "oklch(64.8% 0.108 192.4)",
+        "tonalRamp": [
+          "#050d0d",
+          "#022a2a",
+          "#014a48",
+          "#006c6a",
+          "#059390",
+          "#68b4b1",
+          "#abd4d2",
+          "#e5f2f1"
+        ]
+      },
+      "cat-red": {
+        "role": "tertiary",
+        "displayName": "Category Red",
+        "canonical": "#ef4f5f",
+        "oklch": "oklch(65.2% 0.195 18.8)",
+        "tonalRamp": [
+          "#140707",
+          "#420f14",
+          "#761322",
+          "#ae0e31",
+          "#dc3c50",
+          "#ee7f83",
+          "#fab7b7",
+          "#ffe8e8"
+        ]
+      },
+      "cat-amber": {
+        "role": "tertiary",
+        "displayName": "Category Amber",
+        "canonical": "#f0a81c",
+        "oklch": "oklch(78.1% 0.158 76.6)",
+        "tonalRamp": [
+          "#100a03",
+          "#332000",
+          "#563901",
+          "#7d5501",
+          "#aa7400",
+          "#cc9b4e",
+          "#e2c69d",
+          "#f6ede0"
+        ]
+      },
+      "cat-pink": {
+        "role": "tertiary",
+        "displayName": "Category Pink",
+        "canonical": "#f27cb8",
+        "oklch": "oklch(73.7% 0.159 349.9)",
+        "tonalRamp": [
+          "#12080c",
+          "#3a1528",
+          "#672248",
+          "#982f69",
+          "#c3518e",
+          "#d987ae",
+          "#ecbad0",
+          "#fae9f0"
+        ]
+      },
+      "cat-indigo": {
+        "role": "tertiary",
+        "displayName": "Category Indigo",
+        "canonical": "#6366f1",
+        "oklch": "oklch(58.5% 0.204 277.1)",
+        "tonalRamp": [
+          "#090a16",
+          "#1b1e4a",
+          "#313286",
+          "#4946c7",
+          "#676bf6",
+          "#8f9afd",
+          "#bdc6ff",
+          "#eaedff"
+        ]
+      },
+      "cat-cyan": {
+        "role": "tertiary",
+        "displayName": "Category Cyan",
+        "canonical": "#22a6e0",
+        "oklch": "oklch(68.5% 0.135 234.0)",
+        "tonalRamp": [
+          "#050c11",
+          "#00283a",
+          "#004662",
+          "#00668d",
+          "#028bbf",
+          "#64afd7",
+          "#a9d1e9",
+          "#e4f1f8"
+        ]
+      },
+      "cat-ochre": {
+        "role": "tertiary",
+        "displayName": "Category Ochre",
+        "canonical": "#c98a2b",
+        "oklch": "oklch(68.1% 0.130 72.5)",
+        "tonalRamp": [
+          "#0f0a05",
+          "#331f03",
+          "#593800",
+          "#805302",
+          "#ae7200",
+          "#c89c63",
+          "#e0c6a6",
+          "#f5ede3"
+        ]
+      },
+      "cat-slate": {
+        "role": "tertiary",
+        "displayName": "Category Slate",
+        "canonical": "#64748b",
+        "oklch": "oklch(55.4% 0.041 257.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#1f242c",
+          "#37404e",
+          "#505f74",
+          "#718199",
+          "#9aa6b7",
+          "#c4cbd5",
+          "#eceff2"
+        ]
+      },
+      "cat-taupe": {
+        "role": "tertiary",
+        "displayName": "Category Taupe",
+        "canonical": "#8b8197",
+        "oklch": "oklch(62.0% 0.035 305.9)",
+        "tonalRamp": [
+          "#0c0b0d",
+          "#262229",
+          "#433d4a",
+          "#62596d",
+          "#857b91",
+          "#a8a1b1",
+          "#cdc8d2",
+          "#efeef1"
+        ]
+      },
+      "bank-inter": {
+        "role": "tertiary",
+        "displayName": "Bank Inter Orange",
+        "canonical": "#ff8f3f",
+        "oklch": "oklch(75.8% 0.163 52.6)",
+        "tonalRamp": [
+          "#120904",
+          "#3c1901",
+          "#652e00",
+          "#914500",
+          "#c46000",
+          "#dd905e",
+          "#eebfa4",
+          "#faebe2"
+        ]
+      },
+      "bank-nubank": {
+        "role": "tertiary",
+        "displayName": "Bank Nubank Lilac",
+        "canonical": "#b07de6",
+        "oklch": "oklch(68.3% 0.157 305.0)",
+        "tonalRamp": [
+          "#0d0912",
+          "#2b1b3c",
+          "#4d2e6c",
+          "#7242a0",
+          "#9664ca",
+          "#b593dc",
+          "#d4c1ec",
+          "#f1ebf9"
+        ]
+      },
+      "bank-mercadopago": {
+        "role": "tertiary",
+        "displayName": "Bank Mercado Pago Sky",
+        "canonical": "#4fc3f7",
+        "oklch": "oklch(77.3% 0.127 231.1)",
+        "tonalRamp": [
+          "#050c11",
+          "#022838",
+          "#02465f",
+          "#01668a",
+          "#018cbb",
+          "#67afd2",
+          "#aad1e6",
+          "#e4f1f7"
+        ]
+      },
+      "bank-other": {
+        "role": "tertiary",
+        "displayName": "Bank Other Taupe",
+        "canonical": "#a89a8a",
+        "oklch": "oklch(69.4% 0.028 71.0)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#28231e",
+          "#463e35",
+          "#675b4d",
+          "#8b7e6e",
+          "#ada398",
+          "#cfc9c3",
+          "#f0eeec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The balance on the violet card; tabular, with a small raised R$."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Screen titles."
+      },
+      "figure-lg": {
+        "displayName": "Figure Large",
+        "purpose": "\"Livre para gastar\" in the balance card free row."
+      },
+      "greeting": {
+        "displayName": "Greeting",
+        "purpose": "The owner's name in the greeting row."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads and the month row, sentence case, in ink; also the Cofrinhos amount."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, buttons and inputs (16px keeps iOS from zooming)."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Transaction and category names in list rows."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Every money amount in rows and stats; tabular figures always."
+      },
+      "label-lg": {
+        "displayName": "Label Large",
+        "purpose": "Balance card label, chip text, bank names on credit-card tiles (800)."
+      },
+      "summary": {
+        "displayName": "Summary",
+        "purpose": "The single month line under \"Este mês\"; values at 800 in ink, teal or coral."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Section asides, greeting line, field labels, row sublines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Labels under round tools, free-row chip labels, hero month line."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-lift",
+        "value": "0 1px 2px rgba(38, 30, 110, 0.05), 0 10px 28px -16px rgba(38, 30, 110, 0.22)",
+        "purpose": "Every white surface on the lavender ground: cards, lists, round buttons, tools at rest, plan tiles, search."
+      },
+      {
+        "name": "balance-glow",
+        "value": "0 18px 34px -18px rgba(62, 47, 166, 0.75)",
+        "purpose": "The violet balance card only."
+      },
+      {
+        "name": "tool-glow-violet",
+        "value": "0 10px 20px -10px rgba(91, 71, 214, 0.8)",
+        "purpose": "Under filled violet round tools and the active plan tile."
+      },
+      {
+        "name": "tool-glow-teal",
+        "value": "0 10px 20px -10px rgba(15, 158, 117, 0.8)",
+        "purpose": "Under the filled teal tool."
+      },
+      {
+        "name": "tool-glow-coral",
+        "value": "0 10px 20px -10px rgba(229, 87, 58, 0.8)",
+        "purpose": "Under the filled coral tool."
+      },
+      {
+        "name": "button-primary-glow",
+        "value": "0 10px 20px -12px rgba(91, 71, 214, 0.9)",
+        "purpose": "Under primary buttons."
+      },
+      {
+        "name": "raised-add",
+        "value": "0 0 0 6px var(--bg), 0 14px 26px -10px rgba(91, 71, 214, 0.85)",
+        "purpose": "The center + button lifted above the tab bar in a lavender ring."
+      },
+      {
+        "name": "tabbar",
+        "value": "0 -8px 24px -18px rgba(38, 30, 110, 0.35)",
+        "purpose": "Upward shadow of the fixed tab bar (with backdrop-filter: saturate(160%) blur(18px) over 94% white)."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -20px 40px -20px rgba(28, 26, 58, 0.4)",
+        "purpose": "Bottom sheets, over a rgba(28, 26, 58, 0.45) backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Round tools scale to 0.92 and plan tiles to 0.93 on press."
+      },
+      {
+        "name": "state-color",
+        "value": "background 0.2s, color 0.2s, border-color 0.2s",
+        "purpose": "Tabs, plan tiles and chips switching to their active fill."
+      },
+      {
+        "name": "disclosure",
+        "value": "transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Disclosure chevrons rotate 180deg when open."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: 0.01ms; transition-duration: 0.01ms",
+        "purpose": "Applied to everything under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "shell-max",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a sheet or card: full width, violet, with a violet glow.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Salvar</button>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-btn{font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;height:50px;width:100%;max-width:320px;border:0;border-radius:16px;font-size:16px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer} .ds-btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 20px -12px rgba(91,71,214,.9)} .ds-btn:active{filter:brightness(.95)} .ds-btn:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Quick Tools",
+      "kind": "custom",
+      "refersTo": "tool",
+      "description": "Signature row of four round labeled tools under the balance card; fill color matches the money the tool touches.",
+      "html": "<nav class=\"ds-tools\"><button class=\"ds-tool ds-violet\"><i><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></i>Lançar</button><button class=\"ds-tool\"><i><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.94 14.06 4 20\"/><path d=\"M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z\"/></svg></i>Perguntar</button><button class=\"ds-tool ds-teal\"><i><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg></i>Posso comprar?</button><button class=\"ds-tool ds-coral\"><i><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><path d=\"M2 10h20\"/></svg></i>Faturas</button></nav>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:360px;padding:16px;background:var(--bg);border-radius:20px;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-tool{display:grid;justify-items:center;gap:7px;font:inherit;font-size:12.5px;font-weight:700;line-height:1.15;color:var(--text);text-align:center;background:none;border:0;cursor:pointer} .ds-tool i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--accent);box-shadow:var(--shadow);transition:transform .18s cubic-bezier(.2,.8,.2,1)} .ds-tool:active i{transform:scale(.92)} .ds-tool:focus-visible{outline:none} .ds-tool:focus-visible i{outline:2.5px solid var(--accent);outline-offset:2px} .ds-violet i{background:var(--accent);color:#fff;box-shadow:0 10px 20px -10px rgba(91,71,214,.8)} .ds-teal i{background:var(--income-fill);color:#fff;box-shadow:0 10px 20px -10px rgba(15,158,117,.8)} .ds-coral i{background:var(--danger-fill);color:#fff;box-shadow:0 10px 20px -10px rgba(229,87,58,.8)}"
+    },
+    {
+      "name": "Balance Card",
+      "kind": "card",
+      "refersTo": "balance-card",
+      "description": "The violet card that answers \"quanto posso gastar?\": display balance, livre vs cofrinhos split bar, then two translucent free-row chips.",
+      "html": "<div class=\"ds-hero\"><div class=\"ds-hero-label\">Seu saldo agora</div><div class=\"ds-hero-bal\"><span class=\"ds-cifra\">R$</span>2.418,90</div><div class=\"ds-split\"><i style=\"width:62%;background:#fff\"></i><i style=\"width:38%;background:#9ff3d2\"></i></div><div class=\"ds-free\"><div class=\"ds-f1\"><span><i style=\"background:#fff\"></i>Livre para gastar</span><b>R$ 1.498,90</b></div><div class=\"ds-f2\"><span><i style=\"background:#9ff3d2\"></i>Cofrinhos</span><b>R$ 920,00</b></div></div></div>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-hero{position:relative;overflow:hidden;isolation:isolate;max-width:360px;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;border-radius:26px;padding:20px 20px 18px;color:#fff;background:linear-gradient(140deg,#7563f2 0%,#5b47d6 46%,#3e2fa6 100%);box-shadow:0 18px 34px -18px rgba(62,47,166,.75)} .ds-hero::before{content:'';position:absolute;z-index:-1;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 70%)} .ds-hero-label{font-size:14px;font-weight:600;color:rgba(255,255,255,.82)} .ds-hero-bal{font-size:42px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:6px 0 16px;font-variant-numeric:tabular-nums} .ds-cifra{font-size:.45em;font-weight:700;letter-spacing:0;margin-right:.2em;opacity:.85;vertical-align:.55em} .ds-split{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden;margin-bottom:12px} .ds-split i{border-radius:4px} .ds-free{display:grid;grid-template-columns:1.25fr 1fr;gap:8px} .ds-free>div{border-radius:16px;padding:10px 12px;display:grid;gap:2px} .ds-f1{background:rgba(255,255,255,.18)} .ds-f2{background:rgba(255,255,255,.1)} .ds-free span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:rgba(255,255,255,.85)} .ds-free span i{width:8px;height:8px;border-radius:2px} .ds-free b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums} .ds-f2 b{font-size:17px}"
+    },
+    {
+      "name": "Retrospective Card",
+      "kind": "card",
+      "refersTo": "retro-card",
+      "description": "Flat violet-mist entry card with a 40px violet icon tile, deep-violet title and chevron; no eyebrow.",
+      "html": "<button class=\"ds-retro\"><i><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.94 14.06 4 20\"/><path d=\"M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z\"/></svg></i><b>Retrospectiva de novembro</b><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></button>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-retro{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;max-width:360px;text-align:left;padding:12px 14px;border:0;border-radius:20px;background:var(--accent-soft);color:var(--accent-deep);font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;cursor:pointer} .ds-retro i{width:40px;height:40px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center} .ds-retro b{font-size:15.5px;font-weight:800} .ds-retro>svg{color:var(--accent)} .ds-retro:active{filter:brightness(.97)} .ds-retro:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Disclosure Button",
+      "kind": "button",
+      "refersTo": "disclosure-button",
+      "description": "\"Mais do mês\": a details/summary styled as a white rounded button whose chevron rotates when open.",
+      "html": "<details class=\"ds-more\"><summary>Mais do mês <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><p>Ritmo do mês, gasto por dia…</p></details>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-more{max-width:360px;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-more>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);color:var(--accent);font-weight:800;cursor:pointer} .ds-more>summary::-webkit-details-marker{display:none} .ds-more>summary svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)} .ds-more[open]>summary svg{transform:rotate(180deg)} .ds-more>summary:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px} .ds-more p{color:var(--muted);font-size:13px;margin:12px 4px 0}"
+    },
+    {
+      "name": "Bank Tile Row",
+      "kind": "card",
+      "refersTo": "bank-tile",
+      "description": "Saldo por banco: a 40px tile in the bank color with an ink icon, then name and tabular balance.",
+      "html": "<div class=\"ds-banks\"><div class=\"ds-bank\"><span class=\"ds-bt\" style=\"background:#ff8f3f\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 22h18\"/><path d=\"M6 18v-7M10 18v-7M14 18v-7M18 18v-7\"/><path d=\"m12 2 8 5H4z\"/></svg></span><b>Inter</b><em>R$ 1.204,50</em></div><div class=\"ds-bank\"><span class=\"ds-bt\" style=\"background:#b07de6\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 22h18\"/><path d=\"M6 18v-7M10 18v-7M14 18v-7M18 18v-7\"/><path d=\"m12 2 8 5H4z\"/></svg></span><b>Nubank</b><em>R$ 894,40</em></div></div>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-banks{max-width:360px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-bank{display:flex;align-items:center;padding:11px 14px;color:var(--text)} .ds-bank+.ds-bank{border-top:1px solid var(--line)} .ds-bt{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#1c1a3a;flex:none;margin-right:12px} .ds-bank b{flex:1;font-size:15px;font-weight:700} .ds-bank em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Transaction Row with Category Tile",
+      "kind": "card",
+      "refersTo": "category-tile",
+      "description": "White list card; each row leads with a solid category tile and ends with a tabular amount (coral out, teal in).",
+      "html": "<div class=\"ds-list\"><div class=\"ds-tx\"><span class=\"ds-tile\" style=\"background:#e5573a;color:#fff\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/></svg></span><span><b>Mercado</b><small>Nubank · ontem</small></span><em>R$ 184,30</em></div><div class=\"ds-tx\"><span class=\"ds-tile\" style=\"background:#0f9e75;color:#fff\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></span><span><b>Pix recebido</b><small>Inter · hoje</small></span><em class=\"in\">R$ 350,00</em></div></div>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-list{max-width:360px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-tx{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:11px 14px;color:var(--text)} .ds-tx+.ds-tx{border-top:1px solid var(--line)} .ds-tile{width:40px;height:40px;border-radius:13px;display:grid;place-items:center} .ds-tx b{display:block;font-size:15px;font-weight:700} .ds-tx small{display:block;font-size:13px;color:var(--muted)} .ds-tx em{font-style:normal;font-size:15px;font-weight:800;color:#c93e25;font-variant-numeric:tabular-nums;letter-spacing:-.01em} .ds-tx em.in{color:#0b8a68} .ds-tx:hover{background:var(--surface-2)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed well field; focus turns the border violet and the fill white.",
+      "html": "<label class=\"ds-field\"><span>Descrição</span><input class=\"ds-input\" placeholder=\"Ex.: almoço\"></label>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-field{display:grid;gap:7px;max-width:320px;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-field span{font-size:13px;font-weight:600;color:var(--muted);margin:0 4px} .ds-input{height:46px;border-radius:14px;border:1.5px solid transparent;background:var(--surface-2);padding:0 14px;font:inherit;font-size:16px;color:var(--text);outline:0;transition:border-color .2s,background .2s} .ds-input:focus{border-color:var(--accent);background:#fff} .ds-input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Capsule filters; the chosen one fills violet.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Tudo</button><button class=\"ds-chip\" aria-pressed=\"false\">Entradas</button><button class=\"ds-chip\" aria-pressed=\"false\">Saídas</button></div>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-chips{display:flex;gap:8px;padding:12px;background:var(--bg);border-radius:16px;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-chip{height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(38,30,110,.06);cursor:pointer;transition:background .2s,color .2s} .ds-chip:hover{color:var(--text)} .ds-chip[aria-pressed=\"true\"]{background:var(--accent);color:#fff} .ds-chip:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Fixed icon-only bar of round tabs; the current tab fills violet and the + rises above the bar in a lavender ring.",
+      "html": "<div class=\"ds-tabbar\"><nav><button class=\"ds-tab\" aria-current=\"page\" aria-label=\"Resumo\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span class=\"ds-count\">3</span></button><button class=\"ds-tab\" aria-label=\"Lançamentos\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M13 16H8\"/></svg></button><button class=\"ds-add\" aria-label=\"Novo lançamento\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button><button class=\"ds-tab\" aria-label=\"Planejar\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg></button><button class=\"ds-tab\" aria-label=\"Ajustes\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/></svg></button></nav></div>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-tabbar{max-width:380px;padding-top:30px;background:var(--bg)} .ds-tabbar nav{height:74px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:rgba(255,255,255,.94);border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -18px rgba(38,30,110,.35)} .ds-tab{position:relative;justify-self:center;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:none;color:var(--muted);border:1.6px solid var(--frame);cursor:pointer;transition:background .2s,color .2s,border-color .2s} .ds-tab:hover{color:var(--accent)} .ds-tab[aria-current=\"page\"]{background:var(--accent);border-color:var(--accent);color:#fff} .ds-count{position:absolute;top:-3px;right:-4px;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--danger-fill);color:#fff;font:700 11px/17px 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;box-shadow:0 0 0 2px #fff} .ds-add{justify-self:center;width:58px;height:58px;margin-top:-26px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 0 0 6px var(--bg),0 14px 26px -10px rgba(91,71,214,.85);cursor:pointer} .ds-add:active{transform:scale(.94)} .ds-tab:focus-visible,.ds-add:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Plan Section Switcher",
+      "kind": "nav",
+      "refersTo": "plan-nav-tile",
+      "description": "Five rounded-square section tiles, each in its own hue; the chosen one fills with that hue.",
+      "html": "<nav class=\"ds-plan\"><button aria-pressed=\"true\" style=\"--c:#5b47d6\"><i><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/></svg></i>Orçamento</button><button aria-pressed=\"false\" style=\"--c:#f26b4f\"><i><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><path d=\"M2 10h20\"/></svg></i>Faturas</button><button aria-pressed=\"false\" style=\"--c:#14a3a0\"><i><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></svg></i>Fixos</button></nav>",
+      "css": ":host{--bg:#eeeff9;--surface:#fff;--surface-2:#f4f4fb;--surface-3:#e8e7f4;--line:#ebeaf4;--frame:#d8d6ea;--text:#1c1a3a;--muted:#625f80;--accent:#5b47d6;--accent-deep:#3e2fa6;--accent-soft:#e9e5fd;--income:#0b8a68;--out:#c93e25;--income-fill:#0f9e75;--danger-fill:#e5573a;--warn:#9a5b00;--warn-soft:#fdf1d8;--shadow:0 1px 2px rgba(38,30,110,.05),0 10px 28px -16px rgba(38,30,110,.22)} .ds-plan{display:grid;grid-template-columns:repeat(3,72px);gap:4px;padding:14px;background:var(--bg);border-radius:20px;font-family:'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif} .ds-plan button{display:grid;justify-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;cursor:pointer} .ds-plan i{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--surface);color:var(--c);box-shadow:var(--shadow);transition:background .2s,color .2s,transform .18s} .ds-plan button[aria-pressed=\"true\"]{color:var(--text)} .ds-plan button[aria-pressed=\"true\"] i{background:var(--c);color:#fff;box-shadow:0 10px 20px -10px var(--c)} .ds-plan button:active i{transform:scale(.93)} .ds-plan button:focus-visible{outline:none} .ds-plan button:focus-visible i{outline:2.5px solid var(--accent);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Violet Toolbox",
+    "overview": "Bufunfa is a finance app you operate by touching round, colored tools. One deep violet carries the whole shell: the balance card, the active tab, the raised + button and every primary action. Everything else sits on a cool lavender ground as white, softly lifted cards. Every job is one tap from a labeled circle, and every money line wears a solid colored tile. The app answers \"quanto posso gastar?\" in the violet card before it asks anything else.\n\nThe density is low and the scale is generous. It is built for one hand on an iPhone in short visits: large round targets (42 to 58px), one column no wider than 560px, and a fixed icon-only tab bar at the thumb. Color does the sorting work: teal is money in, coral is money out, amber asks for attention, each category keeps its own vivid hue across tiles, rings and bars, and each bank keeps its own hue on its tile. Manrope at heavy weights with tabular figures gives the amounts a friendly, confident voice instead of a ledger's.\n\nThe system rejects the dense dark statement list and the generic grey fintech. The earlier dark \"cédula\" look is retired and is not part of this system.",
+    "keyCharacteristics": [
+      "Lavender ground, white 20px cards, one violet that owns the shell.",
+      "Round controls everywhere a thumb lands: tools, tabs, header buttons.",
+      "Solid colored square tiles with line icons for every category, bank and feature entry.",
+      "Teal in, coral out, amber attention; on the violet card these become mint, peach and gold.",
+      "Manrope Variable, weights 600 to 800, tabular figures on every amount.",
+      "Soft violet-tinted shadows for lift; colored glows only under filled round controls."
+    ],
+    "rules": [
+      {
+        "name": "The One Violet Rule",
+        "body": "Violet is the only brand color and it marks what is active or actionable: the current tab, the chosen chip, the primary button, the tool you most want tapped. A second accent never competes with it for that job.",
+        "section": "colors"
+      },
+      {
+        "name": "The Money Has a Side Rule",
+        "body": "Teal means money came in and coral means money went out, everywhere: amounts, tools, chart areas, callouts. Never use teal or coral decoratively.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tile Carries the Color Rule",
+        "body": "A category's or bank's hue lives in its filled square tile, dot, ring segment and bar, and nowhere else. Icon ink on a category tile is white when it reaches 3:1 against the fill, otherwise ink; bank tiles always use ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every number that is money uses tabular figures, so columns of amounts line up and do not jitter when values change or hide.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Heads Rule",
+        "body": "Section heads are 17px, 800, sentence case, in ink. They are titles, not small-caps labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Matches the Fill Rule",
+        "body": "A colored shadow only appears under a filled colored control, and it is always that control's own hue. White surfaces use the ambient lift and nothing else.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Inside Rule",
+        "body": "Anything nested in a card or sheet loses its shadow and sits on the well fill; anything nested in the violet card sits on a translucent white layer.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the most important action of a screen in a round control that a thumb can reach, with a short label under it.",
+      "Do use violet for exactly what is active or primary, and keep it the only brand color on screen.",
+      "Do show money in with teal and money out with coral, and switch to mint, peach and gold on the violet card.",
+      "Do give every category a filled square tile from the 14-hue category palette, and every bank a tile in its bank color, with a Lucide line icon.",
+      "Do keep white icons only on fills that reach 3:1; use ink otherwise.",
+      "Do set every amount in Manrope with tabular figures, and shrink the \"R$\" so the number leads.",
+      "Do lift white surfaces with the single ambient violet-tinted shadow, and drop shadows for anything nested inside a card or sheet.",
+      "Do keep the shell to one 560px column with 16px gutters and a 24px rhythm between sections, and tuck secondary analysis behind a disclosure.",
+      "Do honor reduced motion: presses and transitions collapse to near zero."
+    ],
+    "donts": [
+      "Don't build a dense dark statement list or a generic grey fintech screen; this world is lavender, white and violet.",
+      "Don't bring back the retired dark \"cédula\" look, its dark surfaces or its green accent.",
+      "Don't add a second brand accent or use teal and coral for decoration.",
+      "Don't color category names or amounts with the category hue; the hue lives in the tile, ring and bar.",
+      "Don't use small uppercase tracked labels for section heads or put eyebrow labels above card titles; heads are 17px, 800, sentence case.",
+      "Don't put borders on cards; separation comes from the ground and the ambient lift.",
+      "Don't put text labels on the tab bar; tabs are icon-only circles with screen-reader labels."
+    ]
+  }
+}

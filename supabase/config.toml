@@ -1,0 +1,15 @@
+project_id = "financas"
+
+[functions.ingest]
+# O atalho do iPhone não tem login: a função confere o próprio código secreto (x-token / ?t=).
+verify_jwt = false
+
+[functions.ai]
+verify_jwt = false
+
+[functions.avisos]
+verify_jwt = false
+
+[functions.pluggy]
+# Recebe o app (confere o login dentro da função), a Pluggy (?k=) e o agendador (x-cron-key).
+verify_jwt = false

@@ -1,0 +1,21 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sf mono",
+        "createdAt": "2026-12-01T03:40:09.817Z",
+        "reason": "Agent: SF Mono only styles code boxes (the iPhone shortcut token and code samples in Ajustes); mono for code is sanctioned"
+      }
+    ]
+  }
+}
